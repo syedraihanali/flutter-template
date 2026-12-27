@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. Keeps the login tokens (flutter_secure_storage) out of
+     backups: their key stays on this phone, so a restored copy cannot be read. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="." />
+</full-backup-content>
