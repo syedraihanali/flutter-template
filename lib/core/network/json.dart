@@ -90,22 +90,20 @@ extension JsonReader on Json {
   /// zone counts as UTC, because that is what servers mean. A plain date such as
   /// `2026-05-01` has no zone and stays that day everywhere.
   DateTime? getDateOrNull(String path) {
-    if (at(path) case final String value) {
-      final text = value.trim().toUpperCase();
-      final date = DateTime.tryParse(text);
-      if (date != null) {
-        if (!text.contains(':')) return date;
-        return _zone.hasMatch(text) ? date.toUtc() : DateTime.parse('${text}Z');
-      }
+    final text = getStringOrNull(path)?.trim().toUpperCase() ?? '';
+    // Unix time has at least 9 digits, "20260501" is a day.
+    if (RegExp(r'^-?\d{9,}$').hasMatch(text)) {
+      final number = int.parse(text);
+      // 100 billion seconds is the year 5138, so bigger ones are milliseconds.
+      final isSeconds = number.abs() < 100000000000;
+      return DateTime.fromMillisecondsSinceEpoch(
+        isSeconds ? number * 1000 : number,
+        isUtc: true,
+      );
     }
-    final number = getIntOrNull(path);
-    if (number == null) return null;
-    // 100 billion seconds is the year 5138, so bigger numbers are milliseconds.
-    final isSeconds = number.abs() < 100000000000;
-    return DateTime.fromMillisecondsSinceEpoch(
-      isSeconds ? number * 1000 : number,
-      isUtc: true,
-    );
+    final date = DateTime.tryParse(text);
+    if (date == null || !text.contains(':')) return date;
+    return _zone.hasMatch(text) ? date.toUtc() : DateTime.parse('${text}Z');
   }
 
   /// A missing date becomes [or], or 1 January 1970.

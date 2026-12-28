@@ -60,7 +60,7 @@ extension DateTools on DateTime {
   }
 
   /// `2026-05-01`, for a server that wants a plain date.
-  String get isoDay => DateFormat('yyyy-MM-dd', 'en').format(this);
+  String get isoDay => toIso8601String().substring(0, 10);
 }
 
 /// Dates as text, in the language of the user. Every method turns UTC into

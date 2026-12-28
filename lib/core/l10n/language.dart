@@ -35,14 +35,18 @@ class LocaleController extends Notifier<Locale?> {
   }
 }
 
+/// The language of the app that fits best to the settings of the phone.
+final systemLocaleProvider = Provider<Locale>(
+  (ref) => basicLocaleListResolution(
+    PlatformDispatcher.instance.locales,
+    AppLocalizations.supportedLocales,
+  ),
+);
+
 /// The language the app is shown in, such as `en` or `pt-BR`.
 final languageTagProvider = Provider<String>((ref) {
-  final locale =
-      ref.watch(localeProvider) ??
-      basicLocaleListResolution(
-        PlatformDispatcher.instance.locales,
-        AppLocalizations.supportedLocales,
-      );
+  final Locale locale =
+      ref.watch(localeProvider) ?? ref.watch(systemLocaleProvider);
   return locale.toLanguageTag();
 });
 

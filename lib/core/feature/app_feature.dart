@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
+import 'package:flutter_riverpod/misc.dart' show Override, ProviderListenable;
 import 'package:go_router/go_router.dart';
 
 import '../../gen/l10n/app_localizations.dart';
@@ -44,6 +44,12 @@ abstract class AppFeature {
   /// Puts something above or below every page, such as a call banner.
   Widget wrapApp(Widget child) => child;
 
+  /// Work that has to be done before the first page, such as starting Firebase.
+  List<StartupStep> get startupSteps => const [];
+
+  /// Replaces parts of the core, such as where notifications come from.
+  List<Override> get overrides => const [];
+
   /// Runs once after the first page is visible. For listeners and preparing.
   Future<void> onStart(Ref ref) async {}
 
@@ -53,6 +59,28 @@ abstract class AppFeature {
   /// Runs at logout, before the database is emptied. Remove what is not in the
   /// database: scheduled notifications, files, a push token.
   Future<void> onLogout(Ref ref) async {}
+}
+
+/// Something that has to happen before the first page.
+///
+/// The user looks at the splash screen until it is done, so keep it short and
+/// never wait for the server. Work that can wait belongs into
+/// [AppFeature.onStart].
+final class StartupStep {
+  const StartupStep(
+    this.name,
+    this.run, {
+    this.isRequired = false,
+    this.timeout = const Duration(seconds: 8),
+  });
+
+  final String name;
+  final Future<void> Function() run;
+
+  /// Whether the app makes no sense without it. A failed step that is not
+  /// required is only reported, and the app starts anyway.
+  final bool isRequired;
+  final Duration timeout;
 }
 
 /// An entry in the main navigation. The app shows a bar at the bottom on a

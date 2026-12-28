@@ -98,6 +98,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get code => 'Code';
 
   @override
+  String get channelGeneral => 'General';
+
+  @override
   String get today => 'Today';
 
   @override

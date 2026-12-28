@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -15,6 +16,7 @@ import 'errors/failure.dart';
 import 'feature/app_feature.dart';
 import 'logging/log.dart';
 import 'network/response_cache.dart';
+import 'notifications/notifications.dart';
 import 'storage/key_value_store.dart';
 import 'sync/sync_controller.dart';
 import 'theme/app_theme.dart';
@@ -23,7 +25,7 @@ import 'widgets/page_states.dart';
 /// Starts the app. `main()` only calls this.
 ///
 /// 1. Errors are caught from the first line on.
-/// 2. Settings, version, login and the [AppSetup.startupSteps] are loaded while
+/// 2. Settings, version, login and the [AppFeature.startupSteps] are loaded while
 ///    the splash screen is visible. Nothing here waits for the server.
 /// 3. The first page opens.
 /// 4. After that the features start, and the sync begins.
@@ -60,8 +62,10 @@ Future<ProviderContainer> _prepare(AppSetup setup) async {
     DeviceKeyValueStore.open(),
     _readVersion(),
   ).wait;
-  for (final step in setup.startupSteps) {
-    await runStartupStep(step);
+  for (final feature in setup.features) {
+    for (final step in feature.startupSteps) {
+      await runStartupStep(step);
+    }
   }
   final container = createContainer(setup, store: store, version: version);
   await container.read(sessionProvider.notifier).restore();
@@ -74,12 +78,14 @@ ProviderContainer createContainer(
   AppSetup setup, {
   required KeyValueStore store,
   AppVersion version = const AppVersion(),
+  List<Override> overrides = const [],
 }) => ProviderContainer(
   overrides: [
     appSetupProvider.overrideWithValue(setup),
     keyValueStoreProvider.overrideWithValue(store),
     appVersionProvider.overrideWithValue(version),
-    ...setup.overrides,
+    for (final feature in setup.features) ...feature.overrides,
+    ...overrides,
   ],
   observers: const [_ErrorObserver()],
   // Requests are repeated by the network layer, and pages have "Try again". A
@@ -118,6 +124,9 @@ final _afterStartProvider = Provider<Future<void>>((ref) async {
     }
   }
   ref.read(syncProvider);
+  if (ref.read(notificationsProvider) case final DeviceNotifications device) {
+    await device.openStartLink();
+  }
   await ref.read(responseCacheProvider).forgetOld();
 });
 

@@ -18,6 +18,7 @@ import 'package:template_flutter/core/config/app_version.dart';
 import 'package:template_flutter/core/feature/app_feature.dart';
 import 'package:template_flutter/core/network/api_client.dart';
 import 'package:template_flutter/core/network/connectivity.dart';
+import 'package:template_flutter/core/notifications/notifications.dart';
 import 'package:template_flutter/core/routing/app_router.dart';
 import 'package:template_flutter/core/storage/key_value_store.dart';
 import 'package:template_flutter/core/storage/secret_store.dart';
@@ -53,13 +54,14 @@ final class TestApp {
         themes: appThemes,
         features: features,
         openDatabase: memoryDatabase,
-        overrides: [
-          httpAdapterProvider.overrideWithValue(this.server),
-          secretStoreProvider.overrideWithValue(this.secrets),
-          connectionChangesProvider.overrideWithValue(connection.stream),
-          ...overrides,
-        ],
       ),
+      overrides: [
+        httpAdapterProvider.overrideWithValue(this.server),
+        secretStoreProvider.overrideWithValue(this.secrets),
+        connectionChangesProvider.overrideWithValue(connection.stream),
+        notificationsProvider.overrideWithValue(notifications),
+        ...overrides,
+      ],
       store: this.store,
       version: const AppVersion(name: '1.2.3', build: 4, packageId: 'test.app'),
     );
@@ -72,6 +74,7 @@ final class TestApp {
   final FakeServer server;
   final MemoryKeyValueStore store;
   final MemorySecretStore secrets;
+  final MemoryNotifications notifications = MemoryNotifications();
 
   /// Add false to lose the connection and true to get it back.
   final StreamController<bool> connection = StreamController.broadcast();

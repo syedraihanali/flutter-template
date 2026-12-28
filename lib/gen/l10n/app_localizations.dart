@@ -265,6 +265,12 @@ abstract class AppLocalizations {
   /// **'Code'**
   String get code;
 
+  /// No description provided for @channelGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get channelGeneral;
+
   /// No description provided for @today.
   ///
   /// In en, this message translates to:

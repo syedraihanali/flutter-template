@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart' show GeneratedDatabase;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 import 'config/app_config.dart';
@@ -25,8 +24,6 @@ final class AppSetup {
     this.themeMode = ThemeMode.system,
     this.designSize = const Size(375, 812),
     this.orientations = const [DeviceOrientation.portraitUp],
-    this.startupSteps = const [],
-    this.overrides = const [],
   });
 
   final AppInfo info;
@@ -48,34 +45,6 @@ final class AppSetup {
   /// Android ignores this on tablets and foldables, so a page has to look fine
   /// in every shape.
   final List<DeviceOrientation> orientations;
-
-  /// Extra work before the first page, such as starting Firebase.
-  final List<StartupStep> startupSteps;
-
-  /// Replaces parts of the core, such as the push service.
-  final List<Override> overrides;
-}
-
-/// Something that has to happen before the first page.
-///
-/// The user looks at the splash screen until it is done, so keep it short and
-/// never wait for the server. Work that can wait belongs into
-/// `AppFeature.onStart`.
-final class StartupStep {
-  const StartupStep(
-    this.name,
-    this.run, {
-    this.isRequired = false,
-    this.timeout = const Duration(seconds: 8),
-  });
-
-  final String name;
-  final Future<void> Function() run;
-
-  /// Whether the app makes no sense without it. A failed step that is not
-  /// required is only reported, and the app starts anyway.
-  final bool isRequired;
-  final Duration timeout;
 }
 
 final appSetupProvider = Provider<AppSetup>(
