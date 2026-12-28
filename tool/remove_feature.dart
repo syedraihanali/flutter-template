@@ -109,7 +109,9 @@ void _removeUnused(Project project, Map<String, String> features) {
   final code = [
     for (final root in ['lib', 'test'])
       for (final path in project.files(root, ending: '.dart'))
-        if (path != Project.routesFile && !path.startsWith('lib/gen/'))
+        if (path != Project.routesFile &&
+            !path.startsWith('lib/gen/') &&
+            !path.endsWith('.drift.dart'))
           project.read(path),
   ].join('\n');
   final own = features.values.join('\n');
