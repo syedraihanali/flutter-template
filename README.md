@@ -1,129 +1,75 @@
 # Flutter Template
 
-A clean starting point for Flutter apps on Android and iOS. It comes with networking, RxDart state, routing, theming, reusable components, tests and one working example feature.
+A starting point for Flutter apps of every size, for Android and iOS. It works **without internet first**: everything is saved on the device, shown at once, and sent to a server when there is one.
 
 | | |
 |---|---|
 | **Author** | Syed Raihan Ali |
-| **Date** | December 28, 2026 |
-| **Flutter** | 3.50.3 (stable) |
-| **Dart** | 3.14.3 |
-| **Platforms** | Android, iOS 15.0 or newer |
+| **Flutter** | 3.50 or newer |
+| **Platforms** | Android 7, iOS 15 or newer |
+| **Built with** | Riverpod, Drift (SQLite), go_router, Dio |
 
-How it works inside: [ARCHITECTURE_REPORT.md](ARCHITECTURE_REPORT.md)
+## Try it
 
-## Run it
-
-```bash
+```sh
 flutter pub get
 flutter run
 ```
 
-The app opens on one screen that shows the app name and "This is a template".
+It runs without a server. **Settings > Showcase** shows every component in light and dark.
 
-## Start a new project
+## Make your app
 
-Run this in the template folder. It copies the template to a new folder and renames everything: package, app name, Android and iOS IDs, and the name on the start screen. The template itself does not change.
-
-```bash
-dart run .agents/skills/new-project/scripts/create_project.dart \
+```sh
+dart run tool/create_project.dart \
   --name foodie_app --display "Foodie" --org com.acme --out ../foodie_app
 ```
 
-With Claude Code, ask for "a new project called Foodie" instead.
-
 Then, in the new project:
 
-1. Set the server address: `url` in `lib/networks/endpoints.dart`. If the backend has refresh tokens, set `refreshToken()` there too.
-2. Set the three brand colors at the top of `assets/color/colors.xml`, then run `dart run build_runner build`.
-3. Replace the start screen: `lib/welcome_screen.dart`. The first screen is chosen in `lib/loading_screen.dart`.
-4. Replace the launcher icons in `android/app/src/main/res/mipmap-*` and `ios/Runner/Assets.xcassets`.
-5. Rewrite this README.
+```sh
+dart run tool/make_feature.dart notes --fields "title:text,note:text?"   # works at once
+dart run tool/add_module.dart firebase                                  # push messages
+dart run tool/check.dart                                                # before a commit
+```
+
+The first ten minutes, step by step: [docs/getting-started.md](docs/getting-started.md)
+
+## What is inside
+
+- **Offline first.** Changes are saved locally, wait in an outbox and sync by themselves, in the right order and never twice.
+- **Dark mode from one color.** Set the main color, the rest is calculated so text stays readable.
+- **Login**, first pages, settings, tasks with reminders, gamification: complete examples you can keep or delete with one command.
+- **Notifications** without internet: once, daily, weekly, with a page that opens on a tap.
+- **Live connection** that comes back by itself, for chat, tracking and prices.
+- **Animations**, 50 components, helpers for dates, money, places and text.
+- **Languages**, right to left, big text, screen readers, tablets.
+- **Tools** that write features and models, build for the stores and update the template later.
+- **Tests** that open every page in four looks.
+
+## Modules
+
+Added only when you need them: `dart run tool/add_module.dart <name>`
+
+`firebase` · `social_login` · `media` · `location` · `live_tracking` · `chat` · `calls` · `feed` · `shop` · `stripe_payments` · `store_purchases` · `share` · `biometric_lock` · `background_sync`
 
 ## Folders
 
 ```
 lib/
-  main.dart               startup
-  loading_screen.dart     restores the session, picks the first screen
-  welcome_screen.dart     start screen of the template
-  common_widgets/         reusable components
-  constants/              app name, storage keys, theme, text styles, validators
-  features/example/       reference feature: GET, POST, model, screen
-  gen/                    created by FlutterGen, never edit
-  helpers/                routes, navigation, login session, storage, loader, dates, links, ...
-  networks/               server address, HTTP client, errors, Rx base class and objects
-assets/                   colors, fonts, icons, images, lottie
-test/                     same layout as lib/, plus test helpers
-tool/                     architecture check, signed build, Figma import
-.agents/skills/           instructions for AI assistants
+  app/        what makes your app different: brand, features, routes, database
+  core/       the engine, replaced by updates of the template
+  features/   the product, one folder for each part
+  shared/     code several features use (made when needed)
+config/       address of the server for test and production
+modules/      parts to add
+tool/         scripts
+docs/         guides
+test/
 ```
 
-## Add a feature
+## Guides
 
-Copy the shape of `lib/features/example/`:
+[All guides](docs/README.md) · [Architecture](docs/architecture.md) · [Database](docs/database.md) · [App types](docs/app-types.md) · [Theming](docs/theming.md) · [Modules](docs/modules.md) · [Release](docs/release.md) · [Upgrading](docs/upgrading.md)
 
-1. Add the path to `lib/networks/endpoints.dart`.
-2. Create `data/rx_<verb>_<subject>/api.dart` (the request) and `rx.dart` (the state).
-3. Create the model in `model/`.
-4. Register the Rx object in `lib/networks/api_acess.dart`.
-5. Build the screen in `presentation/` with `RxStreamBuilder`.
-6. Add the route name **and** its `case` in `lib/helpers/all_routes.dart`.
-7. Add a test in `test/features/<feature>/`.
-
-Every step with code is in [.agents/skills/app-architecture/SKILL.md](.agents/skills/app-architecture/SKILL.md).
-
-## Login, notifications, location, photos
-
-These need extra packages, so they are not in the app by default. Ready and tested files are in [.agents/skills/app-architecture/recipes/](.agents/skills/app-architecture/recipes/README.md), with the setup and the App Store and Google Play rules:
-
-| File | For |
-|---|---|
-| `social_auth.dart` | Google and Apple login, account deletion |
-| `notification_service.dart` | push notifications with Firebase |
-| `location_service.dart` | location, address, distance |
-| `image_service.dart` | photo from the gallery or camera |
-
-Copy the one you need to `lib/helpers/`.
-
-## Assets, colors and fonts
-
-Put the file in the right `assets/` folder, or the color in `assets/color/colors.xml`, then run:
-
-```bash
-dart run build_runner build
-```
-
-Use the generated names, not strings:
-
-```dart
-Assets.images.placeholderImage.image(height: 80.h)
-Lottie.asset(Assets.lottie.waiting)
-AppColors.allPrimaryColor
-FontFamily.dMSans
-```
-
-The main font is DMSans. Open Sans is the only fallback, for characters DMSans does not have. Both ship with the app.
-
-## Commands
-
-| Task | Command |
-|---|---|
-| Check the code | `dart analyze --fatal-infos` |
-| Run the tests | `flutter test` |
-| Check the architecture rules | `dart run tool/analyze_architecture.dart` |
-| Release APK | `flutter build apk --release` |
-| Use another server for one run or build | add `--dart-define=API_URL=https://staging.example.com` |
-| Signed APK (creates the signing key) | `dart run tool/build_signed_apk.dart` |
-| Signed App Bundle for Google Play | `dart run tool/build_signed_apk.dart --bundle` |
-| Import colors and text styles from Figma | `dart run tool/figma_import.dart --token TOKEN --url "FIGMA_LINK"` |
-
-The first three should pass before every commit.
-
-### Figma import
-
-- `TOKEN`: in Figma, Settings > Security > Personal access tokens. It is used for that run only and never saved.
-- `FIGMA_LINK`: right-click the page or frame and choose Copy link. Keep the quotes around it.
-- Add `--colors` or `--text` to import only one of them.
-
-It only adds what is missing, so your own colors and styles stay as they are.
+Coming from the RxDart version: [docs/migration.md](docs/migration.md)

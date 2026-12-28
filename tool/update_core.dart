@@ -30,7 +30,7 @@ const _folders = [
   'docs',
   'test/core',
   'test/helpers',
-  '.agents/skills',
+  '.agents/skills/app-architecture',
 ];
 
 /// Remembers how the core looked when it came from the template.

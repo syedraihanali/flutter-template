@@ -13,6 +13,7 @@ targets:
           - lib/app/database.dart
           - lib/core/**
           - lib/features/**
+          - lib/shared/**
         options: &drift_options
           store_date_time_values_as_text: true
           named_parameters: true

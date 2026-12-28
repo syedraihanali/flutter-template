@@ -44,9 +44,10 @@ Future<void> main(List<String> args) async {
     if (stdin.readLineSync()?.trim().toLowerCase() != 'y') return;
   }
 
-  for (final name in arguments.rest) {
-    _remove(project, name);
-  }
+  final deleted = {
+    for (final name in arguments.rest) name: _remove(project, name),
+  };
+  _removeUnused(project, deleted);
   if (arguments.has('no-generate')) return;
   await project.generate();
   final code = await project.run('flutter', ['analyze'], mayFail: true);
@@ -60,7 +61,8 @@ List<String> _features(Project project) => [
     if (item is Directory) nameOf(item),
 ]..sort();
 
-void _remove(Project project, String name) {
+/// Returns the code of the feature class, it tells which routes belong to it.
+String _remove(Project project, String name) {
   final folder = 'lib/features/$name';
 
   // What the feature brought into lib/app
@@ -91,37 +93,6 @@ void _remove(Project project, String name) {
     }
   }
 
-  // Routes and texts nobody uses anymore
-  final code = [
-    for (final root in ['lib', 'test'])
-      for (final path in project.files(root, ending: '.dart'))
-        if (path != Project.routesFile && !path.startsWith('lib/gen/'))
-          project.read(path),
-  ].join('\n');
-  project.edit(Project.routesFile, (text) {
-    var result = text;
-    for (final route in RegExp(
-      r'^  static (?:const )?String (\w+).*?;\n',
-      multiLine: true,
-      dotAll: true,
-    ).allMatches(text)) {
-      final isOwn = feature.contains('Routes.${route.group(1)}');
-      if (isOwn && !code.contains(RegExp('Routes\\.${route.group(1)}\\b'))) {
-        result = result.replaceFirst(route.group(0)!, '');
-      }
-    }
-    return result.replaceAll('\n\n\n', '\n\n');
-  });
-  final prefix = Name(name).variable;
-  for (final path in project.files('lib/l10n', ending: '.arb')) {
-    final texts = project.readJson(path);
-    texts.removeWhere((key, _) {
-      final id = key.startsWith('@') ? key.substring(1) : key;
-      return RegExp('^$prefix(?=[A-Z])').hasMatch(id) &&
-          !code.contains(RegExp('\\.$id\\b'));
-    });
-    project.writeTexts(path, texts);
-  }
   good('Deleted $name');
   if (hadTable) {
     warn(
@@ -129,5 +100,41 @@ void _remove(Project project, String name) {
       'schemaVersion and delete the table in the migration, see '
       'docs/database.md.',
     );
+  }
+  return feature;
+}
+
+/// Routes and texts that only the deleted features used.
+void _removeUnused(Project project, Map<String, String> features) {
+  final code = [
+    for (final root in ['lib', 'test'])
+      for (final path in project.files(root, ending: '.dart'))
+        if (path != Project.routesFile && !path.startsWith('lib/gen/'))
+          project.read(path),
+  ].join('\n');
+  final own = features.values.join('\n');
+  project.edit(Project.routesFile, (text) {
+    var result = text;
+    for (final route in RegExp(
+      r'^  static (?:const )?String (\w+).*?;\n',
+      multiLine: true,
+      dotAll: true,
+    ).allMatches(text)) {
+      final name = RegExp('Routes\\.${route.group(1)}\\b');
+      if (own.contains(name) && !code.contains(name)) {
+        result = result.replaceFirst(route.group(0)!, '');
+      }
+    }
+    return result.replaceAll(RegExp('\\n{3,}'), '\n\n');
+  });
+  final prefixes = features.keys.map((name) => Name(name).variable).join('|');
+  for (final path in project.files('lib/l10n', ending: '.arb')) {
+    final texts = project.readJson(path);
+    texts.removeWhere((key, _) {
+      final id = key.startsWith('@') ? key.substring(1) : key;
+      return RegExp('^($prefixes)(?=[A-Z])').hasMatch(id) &&
+          !code.contains(RegExp('\\.$id\\b'));
+    });
+    project.writeTexts(path, texts);
   }
 }

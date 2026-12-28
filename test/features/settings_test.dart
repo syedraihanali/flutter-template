@@ -1,13 +1,40 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:template_flutter/app/features.dart';
 import 'package:template_flutter/app/routes.dart';
 import 'package:template_flutter/core/data.dart'
-    show OutboxAction, outboxProvider, responseCacheProvider;
+    show
+        OutboxAction,
+        OutboxEntry,
+        PullResult,
+        SyncHandler,
+        outboxProvider,
+        responseCacheProvider;
 import 'package:template_flutter/core/ui.dart';
 
 import '../helpers/fake_server.dart';
 import '../helpers/pump.dart';
 import '../helpers/started_app.dart';
 import '../helpers/test_app.dart';
+
+/// A feature with something to sync, so this test needs none of the app.
+final class _Notes extends AppFeature implements SyncHandler {
+  const _Notes();
+
+  @override
+  String get name => 'notes';
+
+  @override
+  List<SyncHandler> syncHandlers(Ref ref) => [this];
+
+  @override
+  String get collection => 'notes';
+
+  @override
+  Future<void> push(OutboxEntry entry) async {}
+
+  @override
+  Future<PullResult> pull(String? cursor) async => const PullResult();
+}
 
 void main() {
   testWidgets('dark mode is two taps away', (tester) async {
@@ -55,6 +82,7 @@ void main() {
     final app = startedApp(
       server: FakeServer((_) => (200, {'data': <Object>[]})),
       config: const AppConfig(apiUrl: TestApp.url),
+      features: [...appFeatures, const _Notes()],
     );
     final outbox = app.read(outboxProvider);
     await outbox.add('notes', '1', OutboxAction.create, {'title': 'Milk'});

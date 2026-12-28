@@ -78,7 +78,9 @@ void _checkTexts(Project project, List<String> failed) {
   ].join('\n');
   final unused = [
     for (final key in english.keys.where(isText))
-      if (!code.contains(RegExp('\\.$key\\b'))) key,
+      // Single words such as "edit" are there for everybody.
+      if (key.contains(RegExp('[A-Z]')) && !code.contains(RegExp('\\.$key\\b')))
+        key,
   ];
   if (unused.isNotEmpty) warn('Texts nobody uses: ${unused.join(', ')}');
   good('Texts');

@@ -36,6 +36,7 @@ const _skipNames = {
   'Pods', 'ephemeral', '.symlinks', '.flutter-plugins-dependencies',
   'local.properties', 'key.properties', 'Generated.xcconfig',
   'flutter_export_environment.sh', 'GeneratedPluginRegistrant.java',
+  'new-project', // the skill that brought you here
 };
 const _skipEndings = ['.iml', '.jks', '.keystore', '.p8', '.p12'];
 const _skipInRoot = {'build', 'coverage'};
