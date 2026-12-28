@@ -546,9 +546,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get gamificationWeek => 'This week';
-
-  @override
   String get gamificationGoal => 'Daily goal';
 
   @override

@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "ok": "OK",
   "cancel": "Cancel",
   "save": "Save",
@@ -30,9 +29,7 @@
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "code": "Code",
-
   "channelGeneral": "General",
-
   "today": "Today",
   "tomorrow": "Tomorrow",
   "yesterday": "Yesterday",
@@ -47,11 +44,9 @@
   "@hours": { "placeholders": { "count": { "type": "int" } } },
   "minutes": "{count} min",
   "@minutes": { "placeholders": { "count": { "type": "int" } } },
-
   "offlineBanner": "You are offline. Everything is saved on this device.",
   "offlineBannerWaiting": "{count, plural, =1{You are offline. 1 change is waiting.} other{You are offline. {count} changes are waiting.}}",
   "@offlineBannerWaiting": { "placeholders": { "count": { "type": "int" } } },
-
   "offlineTitle": "No connection",
   "errorTitle": "That did not work",
   "errorNoInternet": "Please check your internet connection.",
@@ -73,7 +68,6 @@
   "errorStorage": "The data on this device could not be read or saved.",
   "errorPermission": "The app is not allowed to use this. You can change it in the settings of your phone.",
   "errorUnknown": "Something went wrong. Please try again.",
-
   "validateRequired": "Please fill this in.",
   "validateEmail": "Please enter a valid email address.",
   "validatePhone": "Please enter a valid phone number.",
@@ -84,14 +78,12 @@
   "validateLength": "Please enter at least {count} characters.",
   "@validateLength": { "placeholders": { "count": { "type": "int" } } },
   "validateNumber": "Please enter a valid number.",
-
   "homeTab": "Home",
   "homeMorning": "Good morning",
   "homeAfternoon": "Good afternoon",
   "homeEvening": "Good evening",
   "homeEmptyTitle": "Nothing here yet",
   "homeEmptyText": "The features of the app put their cards on this page.",
-
   "onboardingOfflineTitle": "Works everywhere",
   "onboardingOfflineText": "Everything is saved on your phone first. No internet? No problem.",
   "onboardingRemindTitle": "Never forget",
@@ -99,7 +91,6 @@
   "onboardingProgressTitle": "See your progress",
   "onboardingProgressText": "Collect points, keep your streak and reach the next level.",
   "onboardingStart": "Get started",
-
   "authLoginTitle": "Welcome back",
   "authLoginText": "Log in to see your data on every device.",
   "authLogin": "Log in",
@@ -129,7 +120,6 @@
   "authDelete": "Delete account",
   "authDeleteTitle": "Delete your account?",
   "authDeleteText": "Your account and all your data are deleted for good, here and on the server.",
-
   "tasksTab": "Tasks",
   "tasksToday": "Due today",
   "tasksTodayDone": "Nothing is due today.",
@@ -165,7 +155,6 @@
   "tasksDeleted": "Task deleted",
   "tasksNotSent": "Not on the server yet",
   "tasksChannel": "Task reminders",
-
   "gamificationTitle": "Your progress",
   "gamificationLevel": "Level {level}",
   "@gamificationLevel": { "placeholders": { "level": { "type": "int" } } },
@@ -177,7 +166,6 @@
   "@gamificationStreak": { "placeholders": { "days": { "type": "int" } } },
   "gamificationBest": "Best: {days}",
   "@gamificationBest": { "placeholders": { "days": { "type": "int" } } },
-  "gamificationWeek": "This week",
   "gamificationGoal": "Daily goal",
   "gamificationGoalProgress": "{points} of {goal} points today",
   "@gamificationGoalProgress": { "placeholders": { "points": { "type": "int" }, "goal": { "type": "int" } } },
@@ -198,7 +186,6 @@
   "gamificationStreakWeekText": "Be active 7 days in a row.",
   "gamificationLevelFive": "High five",
   "gamificationLevelFiveText": "Reach level 5.",
-
   "settingsTab": "Settings",
   "settingsLook": "Look",
   "settingsTheme": "Appearance",

@@ -997,12 +997,6 @@ abstract class AppLocalizations {
   /// **'Best: {days}'**
   String gamificationBest(int days);
 
-  /// No description provided for @gamificationWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get gamificationWeek;
-
   /// No description provided for @gamificationGoal.
   ///
   /// In en, this message translates to:

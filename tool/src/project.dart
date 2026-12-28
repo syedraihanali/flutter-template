@@ -151,8 +151,18 @@ final class Project {
 
   Json readJson(String path) => jsonDecode(read(path)) as Json;
 
-  void writeTexts(String path, Json texts) =>
-      write(path, '${const JsonEncoder.withIndent('  ').convert(texts)}\n');
+  /// One line for each text, so a change is easy to see in git.
+  void writeTexts(String path, Json texts) => write(
+    path,
+    '{\n${[for (final MapEntry(:key, :value) in texts.entries) '  ${jsonEncode(key)}: ${_inOneLine(value)}'].join(',\n')}\n}\n',
+  );
+
+  static String _inOneLine(Object? value) => switch (value) {
+    Map() when value.isEmpty => '{}',
+    Map() =>
+      '{ ${[for (final MapEntry(:key, :value) in value.entries) '${jsonEncode(key)}: ${_inOneLine(value)}'].join(', ')} }',
+    _ => jsonEncode(value),
+  };
 
   /// Adds the texts that are not there yet, in English. The other languages
   /// show the English text until somebody translates it.
