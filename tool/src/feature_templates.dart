@@ -616,7 +616,8 @@ class ${items.type}Screen extends ConsumerWidget {
                   value: $value${field.mayBeNull ? '?' : ''}.dayText(l10n),
                   onTap: () async {
                     final day = await _pickDay($value);
-                    if (day != null) ${_set(field, 'day')};
+                    if (day == null) return;
+                    ${_set(field, 'day')};
                   },
                 ),''',
       FieldType.int || FieldType.double =>
@@ -624,7 +625,7 @@ class ${items.type}Screen extends ConsumerWidget {
                 AppTextField(
                   label: $label,
                   initialValue: $value${field.mayBeNull ? "?.toString() ?? ''" : '.toString()'},
-                  keyboardType: const TextInputType.numberWithOptions(decimal: ${field.type == FieldType.double}),
+                  keyboardType: ${field.type == FieldType.double ? 'const TextInputType.numberWithOptions(decimal: true)' : 'TextInputType.number'},
                   validator: Validate(l10n).number(),
                   onChanged: (text) => ${_set(field, '${field.type.name}.tryParse(text)${field.mayBeNull ? '' : ' ?? 0'}')},
                 ),''',
@@ -768,6 +769,7 @@ ${fields.map(_input).join('\n                const Gap(16),\n')}
 import 'package:flutter_test/flutter_test.dart';
 import 'package:template_flutter/app/routes.dart';
 import 'package:template_flutter/core/data.dart' show ${title.mayBeNull ? 'Value, ' : ''}outboxProvider;
+import 'package:template_flutter/core/ui.dart';
 import 'package:template_flutter/features/${items.file}/controller/${items.file}_controller.dart';
 import 'package:template_flutter/features/${items.file}/data/${items.file}_repository.dart';
 
