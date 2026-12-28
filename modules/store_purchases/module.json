@@ -1,0 +1,10 @@
+{
+  "title": "Purchases in the app stores",
+  "description": "Premium versions, subscriptions and digital goods.",
+  "packages": ["in_app_purchase:^3.3.2"],
+  "steps": [
+    "Create the products in App Store Connect and in the Play Console, then list their ids in StoreProducts.ids.",
+    "Server: POST /purchases receives product_id, store and receipt. Check the receipt with Apple or Google before you unlock anything, and answer with 200 for one that is already known.",
+    "Both stores want a \"Restore purchases\" button. Call `restore()` from it."
+  ]
+}

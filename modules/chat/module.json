@@ -1,0 +1,25 @@
+{
+  "title": "Chat",
+  "description": "Conversations that work offline: messages wait on the device, arrive live and show who is typing.",
+  "packages": [],
+  "feature": { "import": "features/chat/chat_feature.dart", "class": "ChatFeature" },
+  "tables": [{ "import": "features/chat/data/messages_table.dart", "class": "Messages" }],
+  "routes": [
+    "static const String chats = '/chats';",
+    "static String chat(String id) => '/chat/$id';"
+  ],
+  "texts": {
+    "chatTab": "Chats",
+    "chatEmpty": "No conversations yet",
+    "chatEmptyText": "Write to somebody and the conversation appears here.",
+    "chatNoMessages": "Say hello!",
+    "chatWrite": "Message",
+    "chatSend": "Send",
+    "chatTyping": "is typing"
+  },
+  "steps": [
+    "Server: GET /chats lists the conversations (id, name, image). /messages follows the rules in docs/sync.md with the fields chat_id, sender_id, text, sent_at and read_at.",
+    "Server, live: send new messages to the channel chat-<id> as the event `message`, and pass on the event `typing`. See docs/realtime.md.",
+    "Install the firebase module to get a notification while the app is closed."
+  ]
+}

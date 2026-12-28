@@ -1,0 +1,8 @@
+{
+  "title": "Share and review",
+  "description": "Share texts and files with other apps, and ask happy users for a review.",
+  "packages": ["share_plus:^13.0.0", "in_app_review:^2.0.12"],
+  "steps": [
+    "Call `ref.read(reviewProvider).ask()` after something nice, such as a finished task. It decides by itself whether it is the right time."
+  ]
+}

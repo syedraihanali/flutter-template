@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The page color of the app in light mode, see AppPalette.light. The app then
+     appears without a flash. -->
+<resources>
+    <color name="launch_background">#FBFBFB</color>
+</resources>

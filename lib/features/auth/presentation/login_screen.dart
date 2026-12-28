@@ -61,6 +61,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ],
       footer: Column(
         children: [
+          for (final feature in ref.watch(featuresProvider))
+            ...feature.loginOptions,
           TextButton(
             onPressed: () => context.push(Routes.forgotPassword),
             child: Text(l10n.authForgot),

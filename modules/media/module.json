@@ -1,0 +1,20 @@
+{
+  "title": "Photos and files",
+  "description": "Take a photo, choose pictures from the gallery or pick a file.",
+  "packages": ["image_picker:^1.2.4", "file_picker:^13.6.3"],
+  "texts": {
+    "mediaCamera": "Take a photo",
+    "mediaGallery": "Choose from the gallery",
+    "mediaRemove": "Remove the photo"
+  },
+  "ios": {
+    "info": {
+      "NSCameraUsageDescription": "Lets you take a photo for your profile or a message.",
+      "NSPhotoLibraryUsageDescription": "Lets you choose a photo for your profile or a message."
+    }
+  },
+  "steps": [
+    "Change the two texts in ios/Runner/Info.plist so they say what your app does with the photo. Apple reads them.",
+    "Do not add READ_MEDIA_IMAGES or CAMERA to AndroidManifest.xml. The photo picker of the phone needs no permission."
+  ]
+}

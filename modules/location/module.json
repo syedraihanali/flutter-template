@@ -1,0 +1,21 @@
+{
+  "title": "Location",
+  "description": "Where the user is, live position updates and the address of a place.",
+  "packages": ["geolocator:^14.2.0", "geocoding:^5.1.0"],
+  "android": {
+    "permissions": [
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION"
+    ]
+  },
+  "ios": {
+    "info": {
+      "NSLocationWhenInUseUsageDescription": "Shows places near you and where your order is."
+    }
+  },
+  "steps": [
+    "Change the text in ios/Runner/Info.plist so it says what the user gets.",
+    "Delete ACCESS_FINE_LOCATION from AndroidManifest.xml if a rough position is enough. Google Play asks every app with it for a reason.",
+    "Build for the App Store with BYPASS_PERMISSION_LOCATION_ALWAYS=1, or Apple asks for a background text that this module does not need."
+  ]
+}

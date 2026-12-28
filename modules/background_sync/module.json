@@ -1,0 +1,25 @@
+{
+  "title": "Background sync",
+  "description": "Syncs the data every few hours, also while the app is closed.",
+  "packages": [
+    "workmanager:^0.10.11"
+  ],
+  "feature": {
+    "import": "features/background_sync/background_sync_feature.dart",
+    "class": "BackgroundSyncFeature"
+  },
+  "ios": {
+    "info": {
+      "UIBackgroundModes": [
+        "fetch",
+        "processing"
+      ],
+      "BGTaskSchedulerPermittedIdentifiers": [
+        "app.background-sync"
+      ]
+    }
+  },
+  "steps": [
+    "The phone decides when it really runs. iOS only does it for apps that are used often, and never after the user closed the app by swiping it away."
+  ]
+}

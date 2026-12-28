@@ -1,0 +1,21 @@
+{
+  "title": "Google and Apple login",
+  "description": "Buttons on the login page. The server checks the token of Google or Apple.",
+  "requires": [],
+  "packages": ["google_sign_in:^7.2.0", "sign_in_with_apple:^8.2.0", "crypto:^3.0.7"],
+  "feature": {
+    "import": "features/social_login/social_login_feature.dart",
+    "class": "SocialLoginFeature"
+  },
+  "texts": {
+    "socialLoginGoogle": "Continue with Google",
+    "socialLoginApple": "Continue with Apple"
+  },
+  "steps": [
+    "Google: create an OAuth client for Android (with the SHA-1 of the debug key, the upload key and the Play key), one for iOS and one of type Web at console.cloud.google.com.",
+    "Pass the id of the Web client when you build: GOOGLE_SERVER_CLIENT_ID in config/*.json.",
+    "iOS: put the id of the iOS client into ios/Runner/Info.plist as GIDClientID, and its reversed form as a URL scheme (CFBundleURLTypes).",
+    "iOS, Xcode > Runner > Signing & Capabilities: add Sign in with Apple. Apple wants this button in every iOS app that has a Google login.",
+    "Server: POST /auth/social receives provider, id_token, nonce and name. Check the token with Google or Apple before you trust it, then answer like /auth/login."
+  ]
+}

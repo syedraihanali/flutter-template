@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show DartPluginRegistrant;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,6 +59,10 @@ Future<ProviderContainer> _prepare(AppSetup setup) async {
   Log.i('Environment: ${setup.config.environment.name}', tag: 'start');
   unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   unawaited(SystemChrome.setPreferredOrientations(setup.orientations));
+  return _open(setup);
+}
+
+Future<ProviderContainer> _open(AppSetup setup) async {
   final (store, version) = await (
     DeviceKeyValueStore.open(),
     _readVersion(),
@@ -70,6 +75,34 @@ Future<ProviderContainer> _prepare(AppSetup setup) async {
   final container = createContainer(setup, store: store, version: version);
   await container.read(sessionProvider.notifier).restore();
   return container;
+}
+
+/// Runs [job] without any page, for work that the phone starts by itself while
+/// the app is closed: a push message or a regular sync.
+///
+/// It has its own providers and shares only the database, the settings and the
+/// login with the app. Everything is closed again when [job] is done.
+///
+/// ```dart
+/// @pragma('vm:entry-point')
+/// Future<void> onPushMessage(RemoteMessage message) => runInBackground(
+///   createSetup(),
+///   (container) => container.read(syncProvider.notifier).sync(),
+/// );
+/// ```
+Future<T> runInBackground<T>(
+  AppSetup setup,
+  Future<T> Function(ProviderContainer container) job,
+) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  DartPluginRegistrant.ensureInitialized(); // this isolate knows no plugins yet
+  ErrorReporting.install();
+  final container = await _open(setup);
+  try {
+    return await job(container);
+  } finally {
+    container.dispose();
+  }
 }
 
 /// All providers of the app. Tests use it with stores in memory.

@@ -1,0 +1,12 @@
+{
+  "title": "Card payments (Stripe)",
+  "description": "Cards, Apple Pay and Google Pay for goods and services outside of the app.",
+  "packages": ["flutter_stripe:^17.0.0"],
+  "android": { "fragmentActivity": true, "appCompatTheme": true },
+  "steps": [
+    "Use it only for real goods and services. Digital content has to be sold with the store_purchases module, both stores want that.",
+    "Pass the publishable key when you build: STRIPE_KEY in config/*.json. The secret key stays on the server.",
+    "Server: POST /payments creates a PaymentIntent for the order and answers with client_secret. It calculates the amount itself. The order counts as paid only after the webhook payment_intent.succeeded.",
+    "Apple Pay: add the capability in Xcode and pass STRIPE_MERCHANT_ID."
+  ]
+}

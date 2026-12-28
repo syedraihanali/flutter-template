@@ -1,0 +1,25 @@
+{
+  "title": "App lock",
+  "description": "Opens the app only with a finger, the face or the code of the phone.",
+  "packages": ["local_auth:^3.0.4"],
+  "feature": {
+    "import": "features/biometric_lock/biometric_lock_feature.dart",
+    "class": "BiometricLockFeature"
+  },
+  "texts": {
+    "biometricLockTitle": "App lock",
+    "biometricLockText": "Ask for your finger, face or phone code.",
+    "biometricLockLocked": "The app is locked",
+    "biometricLockOpen": "Unlock",
+    "biometricLockReason": "Unlock the app"
+  },
+  "android": {
+    "permissions": ["android.permission.USE_BIOMETRIC"],
+    "fragmentActivity": true,
+    "appCompatTheme": true
+  },
+  "ios": {
+    "info": { "NSFaceIDUsageDescription": "Unlocks the app for you only." }
+  },
+  "steps": []
+}

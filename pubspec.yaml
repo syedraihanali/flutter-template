@@ -31,7 +31,8 @@ dependencies:
   # Network
   dio: ^5.11.1
   web_socket_channel: ^3.0.3
-  connectivity_plus: ^7.3.2
+  # Not ^7.3.2: geolocator (module location) does not work with that yet.
+  connectivity_plus: ^7.0.0
 
   # Notifications
   flutter_local_notifications: ^23.2.0

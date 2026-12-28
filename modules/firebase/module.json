@@ -1,0 +1,42 @@
+{
+  "title": "Firebase",
+  "description": "Push messages, crash reports and analytics.",
+  "packages": [
+    "firebase_core:^5.3.0",
+    "firebase_messaging:^17.2.0",
+    "firebase_analytics:^13.2.0",
+    "firebase_crashlytics:^6.2.0"
+  ],
+  "feature": {
+    "import": "features/firebase/firebase_feature.dart",
+    "class": "FirebaseFeature"
+  },
+  "texts": {
+    "firebasePrivacy": "Privacy",
+    "firebaseAnalytics": "Share usage statistics",
+    "firebaseAnalyticsText": "Helps to improve the app. It never contains what you write."
+  },
+  "android": {
+    "application": [
+      "<meta-data android:name=\"firebase_messaging_installation_id_enabled\" android:value=\"true\"/>",
+      "<meta-data android:name=\"firebase_messaging_auto_init_enabled\" android:value=\"false\"/>",
+      "<meta-data android:name=\"firebase_analytics_collection_enabled\" android:value=\"false\"/>",
+      "<meta-data android:name=\"com.google.firebase.messaging.default_notification_channel_id\" android:value=\"general\"/>",
+      "<meta-data android:name=\"com.google.firebase.messaging.default_notification_icon\" android:resource=\"@drawable/ic_notification\"/>"
+    ]
+  },
+  "ios": {
+    "info": {
+      "FirebaseMessagingInstallationIdEnabled": true,
+      "FirebaseMessagingAutoInitEnabled": false,
+      "FIREBASE_ANALYTICS_COLLECTION_ENABLED": false,
+      "UIBackgroundModes": ["remote-notification"]
+    }
+  },
+  "steps": [
+    "Run `dart pub global activate flutterfire_cli`, then `flutterfire configure`. It replaces lib/firebase_options.dart. Until then the app runs without Firebase.",
+    "iOS, Xcode > Runner > Signing & Capabilities: add Push Notifications. Upload an APNs key (.p8) at Firebase > Project settings > Cloud Messaging.",
+    "Server: POST /devices receives the id of the installation. Send messages to it with the field `fid` of the Firebase Admin SDK. Put the page into data.link, such as /task/42.",
+    "A release build needs Java 21 or newer: `flutter config --jdk-dir <path>`."
+  ]
+}

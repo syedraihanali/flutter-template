@@ -39,6 +39,10 @@ abstract class AppFeature {
   /// Connects the tables of this feature with the server.
   List<SyncHandler> syncHandlers(Ref ref) => const [];
 
+  /// Other ways to log in, shown below the login form, such as "Continue with
+  /// Google".
+  List<Widget> get loginOptions => const [];
+
   /// Cards for the start page, such as what is due today.
   List<Widget> get homeCards => const [];
 
