@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -54,7 +55,7 @@ abstract class CachedNotifier<T> extends AsyncNotifier<T> {
     if (saved != null) {
       try {
         final data = parse(saved.body);
-        if (DateTime.now().difference(saved.savedAt) >= freshFor) {
+        if (clock.now().difference(saved.savedAt) >= freshFor) {
           Timer.run(refresh);
         }
         return data;

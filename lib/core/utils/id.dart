@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:clock/clock.dart';
+
 /// Creates ids on the device.
 ///
 /// A record gets its final id at once, also without internet. The server
@@ -8,8 +10,8 @@ abstract final class Id {
   static final Random _random = Random.secure();
 
   /// A UUID version 7: unique everywhere, and it sorts by creation time.
-  static String create({DateTime? now}) {
-    var time = (now ?? DateTime.now()).millisecondsSinceEpoch;
+  static String create() {
+    var time = clock.now().millisecondsSinceEpoch;
     final bytes = List<int>.generate(16, (_) => _random.nextInt(256));
     for (var i = 5; i >= 0; i--) {
       bytes[i] = time % 256;

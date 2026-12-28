@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -155,7 +156,7 @@ class SyncController extends Notifier<SyncStatus> {
 
   bool get _isFresh {
     final last = state.lastSyncedAt;
-    return last != null && DateTime.now().difference(last) < _freshFor;
+    return last != null && clock.now().difference(last) < _freshFor;
   }
 
   bool get _isAllowed =>
@@ -203,7 +204,7 @@ class SyncController extends Notifier<SyncStatus> {
     state = state.copyWith(
       isSyncing: false,
       failure: () => failure,
-      lastSyncedAt: isDone ? DateTime.now() : null,
+      lastSyncedAt: isDone ? clock.now() : null,
     );
     return isDone;
   }

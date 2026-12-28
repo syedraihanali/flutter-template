@@ -1,0 +1,43 @@
+/// The core for files in `presentation/`: widgets, theme, animations and pages.
+library;
+
+export 'package:go_router/go_router.dart';
+export 'package:material_ui/material_ui.dart';
+
+export '../gen/assets.gen.dart';
+export '../gen/l10n/app_localizations.dart';
+export 'animations/confetti.dart';
+export 'animations/entrance.dart';
+export 'animations/feedback.dart';
+export 'animations/loops.dart';
+export 'animations/motion.dart';
+export 'animations/progress.dart';
+export 'core.dart';
+export 'feature/app_feature.dart';
+export 'l10n/failure_text.dart';
+export 'l10n/language.dart';
+export 'routing/app_route.dart';
+export 'theme/app_palette.dart';
+export 'theme/app_text.dart';
+export 'theme/brand_theme.dart';
+export 'theme/color_tools.dart';
+export 'theme/theme_controller.dart';
+export 'ui/context_extensions.dart';
+export 'ui/gap.dart';
+export 'ui/messenger.dart';
+export 'ui/scale.dart';
+export 'utils/input_format.dart';
+export 'utils/validate.dart';
+export 'widgets/app_button.dart';
+export 'widgets/app_image.dart';
+export 'widgets/app_search_field.dart';
+export 'widgets/app_sheet.dart';
+export 'widgets/app_text_field.dart';
+export 'widgets/async_view.dart';
+export 'widgets/code_field.dart';
+export 'widgets/connection_banner.dart';
+export 'widgets/countdown.dart';
+export 'widgets/page_states.dart';
+export 'widgets/paged_list_view.dart';
+export 'widgets/pieces.dart';
+export 'widgets/settings_tiles.dart';

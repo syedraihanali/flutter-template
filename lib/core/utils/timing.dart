@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:clock/clock.dart';
+
 /// Runs the last of many fast calls, after a pause. For search fields and
 /// autosave.
 ///
@@ -35,7 +37,7 @@ final class Throttler {
 
   /// True when [action] ran.
   bool run(void Function() action) {
-    final now = DateTime.now();
+    final now = clock.now();
     final last = _last;
     if (last != null && now.difference(last) < pause) return false;
     _last = now;

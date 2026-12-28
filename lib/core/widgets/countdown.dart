@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/widgets.dart';
 
 /// Counts down to a time and builds the widget again every second.
@@ -8,7 +9,7 @@ import 'package:flutter/widgets.dart';
 /// Countdown(
 ///   until: _canResendAt,
 ///   builder: (context, left) => AppButton(
-///     label: left == Duration.zero ? l10n.resend : left.clock,
+///     label: left == Duration.zero ? l10n.resend : left.clockText,
 ///     onPressed: left == Duration.zero ? _resend : null,
 ///   ),
 /// )
@@ -37,9 +38,10 @@ class Countdown extends StatefulWidget {
 class _CountdownState extends State<Countdown> {
   Timer? _timer;
 
+  /// Full seconds, so it starts with 0:30 and not with 0:29.
   Duration get _left {
-    final left = widget.until.difference(DateTime.now());
-    return left.isNegative ? Duration.zero : left;
+    final left = widget.until.difference(clock.now()).inMilliseconds;
+    return left <= 0 ? Duration.zero : Duration(seconds: (left / 1000).ceil());
   }
 
   @override

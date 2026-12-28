@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:clock/clock.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,7 +72,7 @@ mixin RecordColumns on Table {
 
 /// The time to store. The database keeps UTC, screens show local time. So
 /// nothing breaks when the user travels or the clock changes in summer.
-DateTime utcNow() => DateTime.now().toUtc();
+DateTime utcNow() => clock.now().toUtc();
 
 /// Stores a JSON object in a text column:
 /// `text().map(const JsonColumn())()`.

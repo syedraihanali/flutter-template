@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -84,7 +85,7 @@ void main() {
       ids.first,
       matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab]')),
     );
-    final early = Id.create(now: DateTime(2020));
+    final early = withClock(Clock.fixed(DateTime(2020)), Id.create);
     expect(early.compareTo(Id.create()), isNegative);
     expect(Id.number('task-1'), Id.number('task-1'));
     expect(Id.number('task-1'), isNot(Id.number('task-2')));
@@ -133,27 +134,32 @@ void main() {
       DateTime(2026, 5, 3),
     );
     expect(DateTime(2026, 5, 2, 1).daysFrom(DateTime(2026, 5, 1, 23)), 1);
-    expect(DateTime(2000, 5, 2).age(now: DateTime(2026, 5, 1)), 25);
+    withClock(Clock.fixed(DateTime(2026, 5)), () {
+      expect(DateTime(2000, 5, 2).age, 25);
+      expect(DateTime(2026, 5, 1, 23).isToday, isTrue);
+    });
     expect(DateTime(2026, 5, 2).isoDay, '2026-05-02');
   });
 
   test('dates as text', () {
     final now = DateTime(2026, 5, 6, 12); // a Wednesday
-    String day(DateTime date) => date.friendlyDay(l10n, now: now);
+    String day(DateTime date) =>
+        withClock(Clock.fixed(now), () => date.friendlyDay(l10n));
     expect(day(DateTime(2026, 5, 6, 23)), 'Today');
     expect(day(DateTime(2026, 5, 7)), 'Tomorrow');
     expect(day(DateTime(2026, 5, 5)), 'Yesterday');
     expect(day(DateTime(2026, 5, 9)), 'Saturday');
     expect(day(DateTime(2026, 6, 9)), 'Jun 9');
     expect(day(DateTime(2027, 6, 9)), 'Jun 9, 2027');
-    String ago(Duration time) => now.subtract(time).agoText(l10n, now: now);
+    String ago(Duration time) =>
+        withClock(Clock.fixed(now), () => now.subtract(time).agoText(l10n));
     expect(ago(const Duration(seconds: 20)), 'now');
     expect(ago(const Duration(minutes: 5)), '5 min');
     expect(ago(const Duration(hours: 3)), '3 h');
     expect(ago(const Duration(days: 2)), '2 d');
     expect(ago(const Duration(days: 20)), 'Apr 16');
-    expect(const Duration(seconds: 65).clock, '1:05');
-    expect(const Duration(hours: 1, seconds: 5).clock, '1:00:05');
+    expect(const Duration(seconds: 65).clockText, '1:05');
+    expect(const Duration(hours: 1, seconds: 5).clockText, '1:00:05');
     expect(const Duration(minutes: 80).text(l10n), '1 h 20 min');
     expect(Duration.zero.text(l10n), '0 min');
   });

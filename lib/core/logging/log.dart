@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:developer' as developer;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 
 enum LogLevel { debug, info, warning, error }
@@ -88,7 +89,7 @@ abstract final class Log {
       entryLevel,
       tag,
       message,
-      time: DateTime.now(),
+      time: clock.now(),
       error: error,
       stackTrace: stackTrace,
     );

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -157,7 +158,7 @@ final class DeviceNotifications implements Notifications {
     NotificationRepeat repeat = NotificationRepeat.never,
     bool isExact = false,
   }) async {
-    final at = nextTime(time, repeat, DateTime.now());
+    final at = nextTime(time, repeat, clock.now());
     if (at == null) return cancel(notification.id); // too late
     await (_started, _zoneIsKnown).wait;
     final mayBeExact =
