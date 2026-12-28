@@ -41,7 +41,7 @@ Future<void> bootstrap(AppSetup setup) async {
     runApp(UncontrolledProviderScope(container: container, child: const App()));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Log.i('First page after ${time.elapsedMilliseconds} ms', tag: 'start');
-      unawaited(container.read(_afterStartProvider));
+      unawaited(container.read(afterStartProvider));
     });
   } catch (error, stackTrace) {
     ErrorReporting.report(
@@ -115,7 +115,8 @@ Future<AppVersion> _readVersion() async {
 }
 
 /// Work that can wait until the user sees the first page.
-final _afterStartProvider = Provider<Future<void>>((ref) async {
+@visibleForTesting
+final afterStartProvider = Provider<Future<void>>((ref) async {
   for (final feature in ref.read(featuresProvider)) {
     try {
       await feature.onStart(ref);

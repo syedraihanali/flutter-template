@@ -159,7 +159,7 @@ class _TaskFormState extends ConsumerState<_TaskForm> {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.event_outlined),
-                      title: Text(l10n.tasksDue),
+                      title: Text(l10n.tasksDue, style: AppText.body.w500),
                       subtitle: Text(
                         _task.dueAt?.friendlyText(l10n) ?? l10n.tasksNoDate,
                       ),

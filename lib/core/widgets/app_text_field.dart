@@ -185,7 +185,8 @@ class AppDropdown<T> extends StatelessWidget {
       onChanged: onChanged,
       borderRadius: context.corners.input,
       dropdownColor: context.colors.surface,
-      style: AppText.body.colored(context.colors.text),
+      // Replaces the style around it, so the font has to be in it.
+      style: Theme.of(context).textTheme.bodyMedium,
       decoration: InputDecoration(hintText: hint),
       items: [
         for (final item in items)

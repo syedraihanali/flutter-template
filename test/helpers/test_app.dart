@@ -83,6 +83,9 @@ final class TestApp {
 
   T read<T>(Provider<T> provider) => container.read(provider);
 
+  /// Starts what the features do in the background, `AppFeature.onStart`.
+  Future<void> start() => container.read(afterStartProvider);
+
   /// Shows the app, starting with the page at [path].
   Future<void> open(WidgetTester tester, {String? path}) async {
     await tester.pumpWidget(

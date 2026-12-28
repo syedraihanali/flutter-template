@@ -87,9 +87,8 @@ void main() {
     expect(find.text('0 points'), findsOneWidget);
     expect(find.text('No streak yet'), findsOneWidget);
 
-    await app
-        .read(activityRepositoryProvider)
-        .record(const AppEvent('task_completed', {'id': '1'}));
+    await app.start();
+    app.read(eventsProvider).emit('task_completed', {'id': '1'});
     await tester.wait(const Duration(milliseconds: 500));
     expect(find.byType(Confetti), findsOneWidget);
     expect(find.text('New achievement'), findsOneWidget);
