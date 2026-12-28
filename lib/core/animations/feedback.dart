@@ -114,6 +114,7 @@ class _ShakeState extends State<Shake> with SingleTickerProviderStateMixin {
 class CountUp extends StatelessWidget {
   const CountUp({
     required this.value,
+    this.from,
     this.format,
     this.style,
     this.duration = Motion.slow,
@@ -121,6 +122,10 @@ class CountUp extends StatelessWidget {
   });
 
   final num value;
+
+  /// Where it starts when it appears. Null shows [value] at once and only counts
+  /// later changes.
+  final num? from;
 
   /// How the number is written, such as `(n) => '${n.round()} XP'`.
   final String Function(double value)? format;
@@ -134,7 +139,7 @@ class CountUp extends StatelessWidget {
       label: write(value.toDouble()),
       excludeSemantics: true,
       child: TweenAnimationBuilder<double>(
-        tween: Tween(end: value.toDouble()),
+        tween: Tween(begin: from?.toDouble(), end: value.toDouble()),
         duration: MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
             : duration,

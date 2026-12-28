@@ -51,7 +51,8 @@ void main() {
         find.text('Please check your internet connection.'),
         findsOneWidget,
       );
-      await tester.wait(const Duration(seconds: 10));
+      await tester.wait(const Duration(seconds: 10)); // starts to close
+      await tester.wait();
       expect(find.text('Please check your internet connection.'), findsNothing);
     });
 
@@ -320,7 +321,7 @@ void main() {
           const FadeSwitch(child: Text('Switch')),
           const ExpandArea(isOpen: true, child: Text('Open')),
           PressScale(onTap: () {}, child: const Text('Press')),
-          const CountUp(value: 100),
+          const CountUp(from: 0, value: 100),
           const ProgressRing(value: 0.5, size: 40),
           const ProgressBar(value: 0.5),
         ],

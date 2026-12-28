@@ -161,9 +161,12 @@ void main() {
     );
     await app.open(tester);
     expect(find.byType(Banner), findsOneWidget); // a test server
-    await expectLater(
-      app.read(apiClientProvider).get('/anything'),
-      throwsA(isA<Failure>()),
+    // Requests need real time, a widget test stands still without it.
+    await tester.runAsync(
+      () => expectLater(
+        app.read(apiClientProvider).get('/anything'),
+        throwsA(isA<Failure>()),
+      ),
     );
     await tester.wait();
     expect(find.byType(UpdateRequiredScreen), findsOneWidget);

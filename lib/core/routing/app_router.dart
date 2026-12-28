@@ -24,6 +24,7 @@ final rootNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>(
 final routerProvider = Provider<GoRouter>((ref) {
   final features = ref.watch(featuresProvider);
   final tabs = [for (final feature in features) ...feature.tabs];
+  final start = tabs.isEmpty ? '/' : tabs.first.path;
 
   // Runs the redirects again when a login, an update or a feature changes.
   final changes = _Changes();
@@ -38,7 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final router = GoRouter(
     navigatorKey: ref.watch(rootNavigatorKeyProvider),
-    initialLocation: tabs.isEmpty ? '/' : tabs.first.path,
+    initialLocation: start,
     refreshListenable: changes,
     redirect: (_, state) {
       final mustUpdate = ref.read(updateRequiredProvider);
@@ -46,13 +47,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (mustUpdate) return isUpdatePage ? null : UpdateRequiredScreen.path;
       for (final feature in features) {
         final path = feature.redirect(ref, state);
-        if (path != null) return path;
+        if (path != null) return path == '${state.uri}' ? null : path;
       }
       return null;
     },
     observers: [_LogObserver()],
     errorBuilder: (_, state) => NotFoundScreen(address: '${state.uri}'),
     routes: [
+      // "/" always leads to the start page, whatever its address is.
+      if (start != '/') GoRoute(path: '/', redirect: (_, _) => start),
       if (tabs.isNotEmpty) appShellRoute(tabs),
       for (final feature in features) ...feature.routes,
       GoRoute(

@@ -29,7 +29,8 @@ abstract class AppFeature {
   /// Sends the user somewhere else before a page opens, or returns null.
   ///
   /// It runs on every navigation, so it has to be fast. The first feature that
-  /// returns a path wins.
+  /// returns a path wins. Returning the address of [state] means "stay here",
+  /// and the features after this one are not asked.
   String? redirect(Ref ref, GoRouterState state) => null;
 
   /// When one of these changes, [redirect] runs again for the current page.
@@ -37,6 +38,9 @@ abstract class AppFeature {
 
   /// Connects the tables of this feature with the server.
   List<SyncHandler> syncHandlers(Ref ref) => const [];
+
+  /// Cards for the start page, such as what is due today.
+  List<Widget> get homeCards => const [];
 
   /// Rows for the settings page.
   List<Widget> get settings => const [];

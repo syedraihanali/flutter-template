@@ -19,6 +19,9 @@ analyzer:
     - test/app/migrations/generated/**
     # Compiled only when they are installed, see docs/modules.md
     - modules/**
+    # `flutter pub get` adds these two by itself.
+    - android/**
+    - ios/**
 
 linter:
   rules:
