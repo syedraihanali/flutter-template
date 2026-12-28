@@ -47,9 +47,7 @@ class MessageBubble extends StatelessWidget {
               children: [
                 Text(
                   message.sentAt.timeText(context.l10n),
-                  style: AppText.size(
-                    10,
-                  ).colored(color.withValues(alpha: 0.8)),
+                  style: AppText.size(10).colored(color.withValues(alpha: 0.8)),
                 ),
                 if (isMine) ...[
                   const Gap(4),

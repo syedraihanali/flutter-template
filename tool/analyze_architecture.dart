@@ -409,9 +409,9 @@ void checkEndpointCentralization(Directory libDir, String root) {
   if (endpointsFile.existsSync()) {
     pass(cat, 'endpoints.dart exists and centralizes API URLs');
     final String content = endpointsFile.readAsStringSync();
-    final int count = RegExp(
-      r'static\s+String\s+\w+',
-    ).allMatches(content).length;
+    final int count = RegExp(r'static\s+String\s+\w+')
+        .allMatches(content)
+        .length;
     pass(cat, 'endpoints.dart defines $count endpoint method(s)');
   } else {
     fail(cat, 'Missing lib/networks/endpoints.dart');

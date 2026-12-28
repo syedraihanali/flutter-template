@@ -61,9 +61,7 @@ final chatMessagesProvider = StreamProvider.autoDispose
 
 /// Messages that are not on the server yet.
 final waitingMessagesProvider = StreamProvider.autoDispose<Set<String>>(
-  (ref) => ref
-      .watch(outboxProvider)
-      .watchWaitingIds(ChatRepository.collection),
+  (ref) => ref.watch(outboxProvider).watchWaitingIds(ChatRepository.collection),
 );
 
 /// An open chat: receives live messages and tells whether somebody is typing.

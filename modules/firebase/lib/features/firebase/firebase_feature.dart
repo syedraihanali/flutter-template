@@ -22,7 +22,7 @@ final class FirebaseFeature extends AppFeature {
   String get name => 'firebase';
 
   @override
-  List<StartupStep> get startupSteps => [StartupStep('Firebase', _start)];
+  List<StartupStep> get startupSteps => const [StartupStep('Firebase', _start)];
 
   static Future<void> _start() async {
     await Firebase.initializeApp(

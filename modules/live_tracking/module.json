@@ -1,0 +1,22 @@
+{
+  "title": "Live tracking",
+  "description": "A courier, a driver or a friend on a map, moving in real time with the time until arrival.",
+  "requires": ["location"],
+  "packages": ["flutter_map:^8.4.0", "latlong2:^0.10.1"],
+  "feature": { "import": "features/live_tracking/live_tracking_feature.dart", "class": "LiveTrackingFeature" },
+  "routes": ["static String tracking(String id) => '/tracking/$id';"],
+  "texts": {
+    "trackingTitle": "On the way",
+    "trackingWaiting": "Waiting for the position",
+    "trackingArrival": "Arrives in about",
+    "trackingArrived": "It is here",
+    "trackingOld": "Last seen {time}",
+    "@trackingOld": { "placeholders": { "time": { "type": "String" } } },
+    "trackingMe": "Show everything"
+  },
+  "steps": [
+    "Server: GET /trackings/<id> answers with target {lat, lng}, route (encoded like Google and OSRM do) and the last position {lat, lng, heading, at}. New positions arrive live in the channel tracking-<id> as the event `moved`, with the same fields as position.",
+    "The map comes from OpenStreetMap, which is fine while you build the app. Before you publish, choose a map provider and pass its address as MAP_TILES, see docs/modules.md.",
+    "The other side, such as the courier, calls `PositionSharing.start(id)`. It works while the app is open. For work in the background you need the permission \"always\", which both stores check by hand."
+  ]
+}

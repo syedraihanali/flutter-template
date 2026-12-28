@@ -131,20 +131,30 @@ class LiveController extends Notifier<LiveState> {
     controller = StreamController(
       onListen: () {
         subscription = _messages.stream.listen(controller.add);
-        _listeners++;
-        if (channel != null) _join(channel);
-        _open();
+        _soon(() {
+          _listeners++;
+          if (channel != null) _join(channel);
+          _open();
+        });
       },
       onCancel: () {
         unawaited(subscription?.cancel());
         unawaited(controller.close());
-        _listeners--;
-        if (channel != null) _leave(channel);
-        if (_listeners == 0) _close();
+        _soon(() {
+          _listeners--;
+          if (channel != null) _leave(channel);
+          if (_listeners == 0) _close();
+        });
       },
     );
     return controller.stream;
   }
+
+  /// Providers start and stop listening while they are built or removed. At
+  /// that moment Riverpod does not allow this one to change.
+  void _soon(void Function() job) => scheduleMicrotask(() {
+    if (ref.mounted) job();
+  });
 
   void _join(String channel) {
     final count = _channels.update(channel, (n) => n + 1, ifAbsent: () => 1);

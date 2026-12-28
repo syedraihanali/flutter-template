@@ -1,0 +1,53 @@
+{
+  "title": "Voice and video calls",
+  "description": "Calls between two people with sound and video, directly from phone to phone.",
+  "packages": ["flutter_webrtc:^1.8.0", "wakelock_plus:^1.4.0"],
+  "feature": { "import": "features/calls/calls_feature.dart", "class": "CallsFeature" },
+  "routes": ["static const String call = '/call';"],
+  "texts": {
+    "callsIncoming": "is calling you",
+    "callsCalling": "Calling",
+    "callsConnecting": "Connecting",
+    "callsAccept": "Accept",
+    "callsDecline": "Decline",
+    "callsHangUp": "Hang up",
+    "callsMute": "Microphone off",
+    "callsCamera": "Camera",
+    "callsSwitchCamera": "Other camera",
+    "callsSpeaker": "Speaker",
+    "callsReturn": "Tap to return to the call",
+    "callsEnded": "The call is over",
+    "callsBusy": "Busy at the moment",
+    "callsNoAnswer": "No answer",
+    "callsDeclined": "The call was declined",
+    "callsFailed": "The connection was lost"
+  },
+  "android": {
+    "permissions": [
+      "android.permission.CAMERA",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.CHANGE_NETWORK_STATE",
+      "android.permission.BLUETOOTH_CONNECT"
+    ],
+    "features": [
+      "android.hardware.camera",
+      "android.hardware.camera.autofocus",
+      "android.hardware.microphone"
+    ]
+  },
+  "ios": {
+    "info": {
+      "NSCameraUsageDescription": "Shows your video to the person you call.",
+      "NSMicrophoneUsageDescription": "Lets the person you call hear you.",
+      "UIBackgroundModes": ["audio"]
+    }
+  },
+  "steps": [
+    "Start a call with `ref.read(callProvider.notifier).start(CallPeer(id: ..., name: ...), hasVideo: true)`.",
+    "Server, live: pass the events call.invite, call.answer, call.candidate and call.end on to the channel user-<id> of the other person. Put the real sender into `from`, otherwise anybody can call as somebody else. Keep an invite for 45 seconds and send it again when that person connects.",
+    "Server: GET /calls/servers answers with servers (urls, username, credential). Without a TURN server about one call in six does not connect, because the network of a company or a mobile provider blocks it.",
+    "A closed app does not ring by itself. Send a push message with the link /call (firebase module). For the full screen of the phone add flutter_callkit_incoming and call `start` and `accept` from it.",
+    "For groups or recording use a service with a media server, such as LiveKit, and replace `callMediaProvider`."
+  ]
+}

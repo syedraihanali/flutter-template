@@ -1,0 +1,29 @@
+{
+  "title": "Social feed",
+  "description": "Posts with photos and likes, new posts, report and hide.",
+  "requires": ["media"],
+  "packages": [],
+  "feature": { "import": "features/feed/feed_feature.dart", "class": "FeedFeature" },
+  "routes": [
+    "static const String feed = '/feed';",
+    "static const String newPost = '/post/new';"
+  ],
+  "texts": {
+    "feedTab": "Feed",
+    "feedEmpty": "Nothing here yet",
+    "feedEmptyText": "Be the first who writes something.",
+    "feedNew": "New post",
+    "feedWrite": "What is on your mind?",
+    "feedPublish": "Publish",
+    "feedAddPhoto": "Add a photo",
+    "feedLike": "Like",
+    "feedReport": "Report",
+    "feedReported": "Thank you, we will look at it",
+    "feedHidePerson": "Hide everything from this person",
+    "feedPersonHidden": "You will not see this person again"
+  },
+  "steps": [
+    "Server: GET /posts?cursor= answers with data and next_cursor. POST /posts creates one, PUT and DELETE /posts/<id>/like change the like, POST /posts/<id>/report and POST /people/<id>/block do what they say.",
+    "Apple only accepts apps with content from users when they can report it and block people, and when you react within 24 hours. The menu of a post has both, the reaction is yours."
+  ]
+}

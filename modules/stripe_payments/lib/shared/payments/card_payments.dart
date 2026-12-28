@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_stripe/flutter_stripe.dart' hide Card;
 
 import '../../core/core.dart';
 import '../../core/theme/theme_controller.dart';
 
-final cardPaymentsProvider = Provider<CardPayments>(
-  (ref) => StripePayments(ref),
-);
+final cardPaymentsProvider = Provider<CardPayments>(StripePayments.new);
 
 /// Lets the user pay an order. The page of Stripe asks for the card, so no card
 /// number ever touches this app.
@@ -50,7 +47,7 @@ final class StripePayments implements CardPayments {
           paymentIntentClientSecret: json.requireString('client_secret'),
           customerId: json.getStringOrNull('customer'),
           customerSessionClientSecret: json.getStringOrNull('customer_session'),
-          style: ThemeMode.values.byName(_ref.read(themeProvider).mode.name),
+          style: _ref.read(themeProvider).mode,
         ),
       );
       await Stripe.instance.presentPaymentSheet();

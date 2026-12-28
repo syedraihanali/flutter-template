@@ -1,6 +1,6 @@
 import 'dart:ui' show Rect;
 
-import 'package:flutter/widgets.dart' show BuildContext, RenderBox;
+import 'package:flutter/widgets.dart' show BuildContext, Offset, RenderBox;
 import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
 

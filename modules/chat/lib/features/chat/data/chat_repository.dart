@@ -31,8 +31,7 @@ class ChatRepository extends DatabaseAccessor<GeneratedDatabase>
         (m) => notExistsQuery(
           select(newer)..where(
             (n) =>
-                n.chatId.equalsExp(m.chatId) &
-                n.sentAt.isBiggerThan(m.sentAt),
+                n.chatId.equalsExp(m.chatId) & n.sentAt.isBiggerThan(m.sentAt),
           ),
         ),
       );
@@ -75,11 +74,9 @@ class ChatRepository extends DatabaseAccessor<GeneratedDatabase>
       });
 
   Future<void> markRead(String chatId) => transaction(() async {
-    final unread =
-        await (select(messages)..where(
-              (m) => m.chatId.equals(chatId) & m.readAt.isNull(),
-            ))
-            .get();
+    final unread = await (select(
+      messages,
+    )..where((m) => m.chatId.equals(chatId) & m.readAt.isNull())).get();
     final now = utcNow();
     for (final message in unread) {
       await (update(messages)..where((m) => m.id.equals(message.id))).write(

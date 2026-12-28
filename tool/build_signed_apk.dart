@@ -125,7 +125,8 @@ Future<void> _ensureKeystore() async {
 // ═════════════════════════════════════════════════════════════════════════════
 
 void _ensureKeyProperties() {
-  const content = 'storePassword=$storePassword\n'
+  const content =
+      'storePassword=$storePassword\n'
       'keyPassword=$keyPassword\n'
       'keyAlias=$keyAlias\n'
       'storeFile=$keystoreFilename\n';
@@ -179,7 +180,8 @@ if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 ''';
-  content = content.substring(0, insertPos) +
+  content =
+      content.substring(0, insertPos) +
       propsBlock +
       content.substring(insertPos);
 
@@ -197,7 +199,8 @@ if (keystorePropertiesFile.exists()) {
     }
 
     ''';
-    content = content.substring(0, defaultConfigIndex) +
+    content =
+        content.substring(0, defaultConfigIndex) +
         signingBlock +
         content.substring(defaultConfigIndex);
   }
@@ -335,8 +338,12 @@ String? _findDebugKeystore() {
 // ═════════════════════════════════════════════════════════════════════════════
 
 Future<void> _flutter(List<String> args) async {
-  final p = await Process.start(_cmd('flutter'), args,
-      workingDirectory: root, mode: ProcessStartMode.inheritStdio);
+  final p = await Process.start(
+    _cmd('flutter'),
+    args,
+    workingDirectory: root,
+    mode: ProcessStartMode.inheritStdio,
+  );
   final code = await p.exitCode;
   if (code != 0) _die('flutter ${args.join(' ')} failed (exit $code)');
 }

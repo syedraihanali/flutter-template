@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:fake_async/fake_async.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:template_flutter/core/auth/auth_tokens.dart';
 import 'package:template_flutter/core/auth/session.dart';
@@ -94,6 +95,29 @@ void main() {
       time.flushMicrotasks();
       expect(connections.single.log.last, 'leave order-1');
       expect(connections.single.isClosed, isTrue);
+      expect(state(), LiveState.off);
+    });
+  });
+
+  test('a provider can listen while it is built and removed', () {
+    run((time) {
+      final count = StreamProvider.autoDispose(
+        (ref) => ref
+            .watch(liveProvider.notifier)
+            .channel('order-1')
+            .map((message) => message.data['count']),
+      );
+      final subscription = app.container.listen(count, (_, _) {});
+      time.flushMicrotasks();
+      connections.single.push({
+        'event': 'count',
+        'channel': 'order-1',
+        'data': {'count': 3},
+      });
+      time.flushMicrotasks();
+      expect(app.container.read(count).value, 3);
+      subscription.close();
+      time.elapse(const Duration(seconds: 1));
       expect(state(), LiveState.off);
     });
   });

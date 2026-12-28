@@ -35,8 +35,10 @@ Future<void> main(List<String> args) async {
   if (token == null || url == null) _stop(_usage);
   final ({String file, String node})? link = parseFigmaUrl(url);
   if (link == null) {
-    _stop('This link has no file or no "node-id". In Figma, right-click the '
-        'page or frame and choose Copy link. Keep the quotes around it.');
+    _stop(
+      'This link has no file or no "node-id". In Figma, right-click the '
+      'page or frame and choose Copy link. Keep the quotes around it.',
+    );
   }
   for (final String path in [colorsPath, stylesPath, fontsPath]) {
     if (!File(path).existsSync()) {
@@ -51,16 +53,19 @@ Future<void> main(List<String> args) async {
   print('Reading Figma...');
   final Map<String, dynamic> page = await _fetchNode(token, link);
 
-  final List<FigmaText> texts =
-      both || onlyText ? collectTexts(page) : const <FigmaText>[];
+  final List<FigmaText> texts = both || onlyText
+      ? collectTexts(page)
+      : const <FigmaText>[];
   final Set<String> colors = {
     if (both || onlyColors) ...collectColors(page),
     for (final FigmaText text in texts) text.color,
   };
 
   final File colorsFile = File(colorsPath);
-  final (String xml, int newColors) =
-      addColors(colorsFile.readAsStringSync(), colors);
+  final (String xml, int newColors) = addColors(
+    colorsFile.readAsStringSync(),
+    colors,
+  );
   colorsFile.writeAsStringSync(xml);
   print('Colors: ${colors.length} in Figma, $newColors new');
 
@@ -76,19 +81,25 @@ Future<void> main(List<String> args) async {
     stylesFile.writeAsStringSync(dart);
     print('Text styles: $newStyles new');
     for (final String font in missingFonts) {
-      print('WARNING: the font "$font" is not in pubspec.yaml, so its styles '
-          'use $_defaultFont. Add the font and change those styles.');
+      print(
+        'WARNING: the font "$font" is not in pubspec.yaml, so its styles '
+        'use $_defaultFont. Add the font and change those styles.',
+      );
     }
   }
 
   if (newColors > 0) {
     print('Updating AppColors...');
-    final ProcessResult result = await Process.run(
-        'dart', ['run', 'build_runner', 'build'],
-        runInShell: Platform.isWindows);
+    final ProcessResult result = await Process.run('dart', [
+      'run',
+      'build_runner',
+      'build',
+    ], runInShell: Platform.isWindows);
     if (result.exitCode != 0) {
-      _stop('${result.stdout}${result.stderr}\n'
-          'Run "dart run build_runner build" yourself.');
+      _stop(
+        '${result.stdout}${result.stderr}\n'
+        'Run "dart run build_runner build" yourself.',
+      );
     }
   }
   print('Done.');
@@ -106,19 +117,25 @@ Future<void> main(List<String> args) async {
   final List<String> path = uri.pathSegments;
   if (path.length < 2) return null;
   final int branch = path.indexOf('branch');
-  final String file =
-      branch > 0 && branch + 1 < path.length ? path[branch + 1] : path[1];
+  final String file = branch > 0 && branch + 1 < path.length
+      ? path[branch + 1]
+      : path[1];
   if (file.isEmpty) return null;
   return (file: file, node: node.replaceAll('-', ':'));
 }
 
 Future<Map<String, dynamic>> _fetchNode(
-    String token, ({String file, String node}) link) async {
+  String token,
+  ({String file, String node}) link,
+) async {
   final HttpClient client = HttpClient()
     ..connectionTimeout = const Duration(seconds: 30);
   try {
-    final HttpClientRequest request = await client.getUrl(Uri.https(
-        'api.figma.com', '/v1/files/${link.file}/nodes', {'ids': link.node}));
+    final HttpClientRequest request = await client.getUrl(
+      Uri.https('api.figma.com', '/v1/files/${link.file}/nodes', {
+        'ids': link.node,
+      }),
+    );
     request.headers.set('X-Figma-Token', token);
     final HttpClientResponse response = await request.close();
     final String body = await response.transform(utf8.decoder).join();
@@ -128,8 +145,10 @@ Future<Map<String, dynamic>> _fetchNode(
         if (node == null) _stop('Figma has no page or frame ${link.node}.');
         return node['document'] as Map<String, dynamic>;
       case 401 || 403:
-        _stop('Figma refused the token. It may be wrong or expired, or it may '
-            'not have access to this file.');
+        _stop(
+          'Figma refused the token. It may be wrong or expired, or it may '
+          'not have access to this file.',
+        );
       case 404:
         _stop('Figma did not find this file. Check the link.');
       case 429:
@@ -158,10 +177,10 @@ class FigmaText {
 
 /// Every visible solid color, as RRGGBB.
 Set<String> collectColors(Map<String, dynamic> node) => {
-      for (final Map<String, dynamic> layer in _visible(node))
-        for (final Map<String, dynamic> fill in _solidFills(layer))
-          _hex(fill['color']),
-    };
+  for (final Map<String, dynamic> layer in _visible(node))
+    for (final Map<String, dynamic> fill in _solidFills(layer))
+      _hex(fill['color']),
+};
 
 /// Every different combination of font, weight, size and color.
 List<FigmaText> collectTexts(Map<String, dynamic> node) {
@@ -180,10 +199,10 @@ List<FigmaText> collectTexts(Map<String, dynamic> node) {
     );
     found[text.name] = text;
   }
-  return found.values.toList()
-    ..sort((a, b) => a.size != b.size
-        ? a.size.compareTo(b.size)
-        : a.name.compareTo(b.name));
+  return found.values.toList()..sort(
+    (a, b) =>
+        a.size != b.size ? a.size.compareTo(b.size) : a.name.compareTo(b.name),
+  );
 }
 
 Iterable<Map<String, dynamic>> _visible(Map<String, dynamic> node) sync* {
@@ -195,16 +214,18 @@ Iterable<Map<String, dynamic>> _visible(Map<String, dynamic> node) sync* {
 }
 
 Iterable<Map<String, dynamic>> _solidFills(Map<String, dynamic> node) =>
-    ((node['fills'] as List?) ?? const [])
-        .cast<Map<String, dynamic>>()
-        .where((fill) => fill['type'] == 'SOLID' && fill['visible'] != false);
+    ((node['fills'] as List?) ?? const []).cast<Map<String, dynamic>>().where(
+      (fill) => fill['type'] == 'SOLID' && fill['visible'] != false,
+    );
 
 String _hex(dynamic color) => [color['r'], color['g'], color['b']]
-    .map((part) => ((part as num) * 255)
-        .round()
-        .toRadixString(16)
-        .padLeft(2, '0')
-        .toUpperCase())
+    .map(
+      (part) => ((part as num) * 255)
+          .round()
+          .toRadixString(16)
+          .padLeft(2, '0')
+          .toUpperCase(),
+    )
     .join();
 
 // ── Project files ───────────────────────────────────────────────────────────
@@ -213,10 +234,8 @@ const String _defaultFont = 'dMSans';
 
 /// Adds the colors that [xml] does not have yet.
 (String, int) addColors(String xml, Set<String> colors) {
-  final List<String> missing = colors
-      .where((color) => !xml.contains('name="c$color"'))
-      .toList()
-    ..sort();
+  final List<String> missing =
+      colors.where((color) => !xml.contains('name="c$color"')).toList()..sort();
   if (missing.isEmpty) return (xml, 0);
   final int end = xml.lastIndexOf('</colors>');
   if (end < 0) _stop('$colorsPath has no </colors> line.');
@@ -228,11 +247,11 @@ const String _defaultFont = 'dMSans';
 
 /// FlutterGen's font names: {'dmsans': 'dMSans'}.
 Map<String, String> readFonts(String fontsGen) => {
-      for (final RegExpMatch match
-          in RegExp(r"static const String (\w+) = '([^']+)'")
-              .allMatches(fontsGen))
-        _fontKey(match[2]!): match[1]!,
-    };
+  for (final RegExpMatch match in RegExp(
+    r"static const String (\w+) = '([^']+)'",
+  ).allMatches(fontsGen))
+    _fontKey(match[2]!): match[1]!,
+};
 
 /// Figma writes "DM Sans", pubspec.yaml "DMSans": compare without spaces.
 String _fontKey(String family) =>
@@ -240,8 +259,12 @@ String _fontKey(String family) =>
 
 /// Adds the styles that [dart] does not have yet. Fonts that are not bundled
 /// are reported in [missingFonts].
-(String, int) addTextStyles(String dart, List<FigmaText> texts,
-    Map<String, String> fonts, Set<String> missingFonts) {
+(String, int) addTextStyles(
+  String dart,
+  List<FigmaText> texts,
+  Map<String, String> fonts,
+  Set<String> missingFonts,
+) {
   final StringBuffer added = StringBuffer();
   int count = 0;
   for (final FigmaText text in texts) {
@@ -262,7 +285,10 @@ String _fontKey(String family) =>
   }
   if (count == 0) return (dart, 0);
   final int end = dart.lastIndexOf('}');
-  return (dart.substring(0, end) + added.toString() + dart.substring(end), count);
+  return (
+    dart.substring(0, end) + added.toString() + dart.substring(end),
+    count,
+  );
 }
 
 // ── Command line ────────────────────────────────────────────────────────────

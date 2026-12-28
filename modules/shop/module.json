@@ -1,0 +1,34 @@
+{
+  "title": "Shop",
+  "description": "Products with search, a cart that stays on the device and orders that are never sent twice.",
+  "packages": [],
+  "feature": { "import": "features/shop/shop_feature.dart", "class": "ShopFeature" },
+  "tables": [{ "import": "features/shop/data/cart_table.dart", "class": "CartItems" }],
+  "routes": [
+    "static const String shop = '/shop';",
+    "static String product(String id) => '/product/$id';",
+    "static const String cart = '/cart';"
+  ],
+  "texts": {
+    "shopTab": "Shop",
+    "shopSearch": "Search products",
+    "shopEmpty": "Nothing found",
+    "shopSoldOut": "Sold out",
+    "shopAdd": "Add to cart",
+    "shopAdded": "It is in your cart",
+    "shopCart": "Cart",
+    "shopCartEmpty": "Your cart is empty",
+    "shopCartEmptyText": "Everything you add waits here, also without internet.",
+    "shopRemoved": "Removed from the cart",
+    "shopTotal": "Total",
+    "shopOrder": "Order now",
+    "shopThanks": "Thank you!",
+    "shopThanksText": "We have your order and will tell you when it is on its way.",
+    "shopPriceChanged": "A price has changed. Please look at your cart again."
+  },
+  "steps": [
+    "Server: GET /products?page=&search= answers with data and has_more. A price is a whole number in the smallest unit, such as cents, plus currency.",
+    "Server: POST /orders receives lines (product_id, quantity) and total. It calculates the total itself and answers with 409 when it differs. The header Idempotency-Key is the same for every try of one order, so answer a known key with the first order.",
+    "To take money, install stripe_payments and call `cardPaymentsProvider` with the id that `CartActions.order` returns. For digital goods use store_purchases instead."
+  ]
+}

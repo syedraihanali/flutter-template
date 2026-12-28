@@ -53,7 +53,8 @@ void main() {
     await tester.tap(row);
     await tester.wait();
     await tester.tap(find.text('Delete'));
-    await tester.wait();
+    // As long as the slowest feature may take to clean up.
+    await tester.wait(const Duration(seconds: 3));
     expect(find.text('All data was deleted.'), findsOneWidget);
     expect(await count(), 0);
     await tester.closeApp();

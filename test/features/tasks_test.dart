@@ -115,6 +115,7 @@ void main() {
       final remote = task('From the office').copyWith(note: 'Remote');
       final server = FakeServer((request) {
         if (request.method != 'GET') return (201, <String, Object>{});
+        if (request.path != '/tasks') return (200, {'data': <Object>[]});
         return (
           200,
           {

@@ -115,12 +115,15 @@ class SessionController extends Notifier<Session> implements TokenSource {
     await ref.read(keyValueStoreProvider).remove(_owner);
   }
 
+  /// A plugin that never answers must not keep the user from leaving.
+  static const Duration _featureTime = Duration(seconds: 5);
+
   Future<void> _tellFeatures(
     Future<void> Function(AppFeature feature) job,
   ) async {
     for (final feature in ref.read(featuresProvider)) {
       try {
-        await job(feature);
+        await job(feature).timeout(_featureTime);
       } catch (error, stackTrace) {
         // One broken feature must not keep the user logged in.
         ErrorReporting.report(error, stackTrace, reason: feature.name);
