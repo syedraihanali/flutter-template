@@ -72,7 +72,7 @@ dart run tool/generate.dart
 dart run drift_dev make-migrations
 ```
 
-**3.** Describe the change in `migration`, with the file Drift wrote:
+**3.** Describe the change in `migration` in `lib/app/database.dart`. `stepByStep` comes from the file Drift wrote, so add `import 'database.steps.dart';`:
 
 ```dart
 MigrationStrategy get migration => MigrationStrategy(

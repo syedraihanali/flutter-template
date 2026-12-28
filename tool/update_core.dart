@@ -4,8 +4,8 @@
 ///     dart run tool/update_core.dart --from ../flutter-template
 ///
 /// It replaces the parts that belong to the template: `lib/core/`, `modules/`,
-/// `tool/`, `docs/`, `test/core/` and `test/helpers/`. It adds texts and
-/// packages that are new. Your features, `lib/app/`, `lib/shared/` and the
+/// `tool/`, `docs/`, `test/core/` and `test/helpers/`. It adds the texts and
+/// packages that the core uses and the project does not have. Your features, `lib/app/`, `lib/shared/` and the
 /// settings of Android and iOS stay as they are.
 ///
 /// So never change `lib/core/` in a project. What you need from it is a
@@ -68,7 +68,7 @@ Future<void> main(List<String> args) async {
     good(folder);
   }
   writeStamp(project);
-  project.addTexts(template.readJson(Project.textsFile));
+  _addTexts(template, project);
   await _addPackages(template, project);
   await project.generate();
 
@@ -126,16 +126,46 @@ void _replace(Project template, Project project, String folder) {
   }
 }
 
+/// Adds the texts the new core shows. The texts of features stay away, this
+/// project may have deleted them.
+void _addTexts(Project template, Project project) {
+  final core = _code(template, 'lib/core');
+  project.addTexts({
+    for (final MapEntry(:key, :value)
+        in template.readJson(Project.textsFile).entries)
+      if (core.contains(RegExp('\\.${key.replaceFirst('@', '')}\\b')))
+        key: value,
+  });
+}
+
 /// Adds the packages the new core needs. It never lowers a version.
 Future<void> _addPackages(Project template, Project project) async {
+  final core = _code(template, 'lib/core');
+  final tests = _code(template, 'test/core') + _code(template, 'test/helpers');
   final known = _packages(project);
-  final added = [
-    for (final MapEntry(:key, :value) in _packages(template).entries)
-      if (!known.containsKey(key)) '$key:$value',
-  ];
-  if (added.isEmpty) return;
-  await project.run('flutter', ['pub', 'add', ...added]);
+  final added = <String>[];
+  final others = <String>[];
+  for (final MapEntry(key: name, value: version) in _packages(
+    template,
+  ).entries) {
+    if (known.containsKey(name)) continue;
+    if (core.contains('package:$name/')) {
+      added.add('$name:$version');
+    } else if (tests.contains('package:$name/')) {
+      added.add('dev:$name:$version');
+    } else {
+      others.add(name);
+    }
+  }
+  if (added.isNotEmpty) await project.run('flutter', ['pub', 'add', ...added]);
+  if (others.isNotEmpty) {
+    say('The template also has ${others.join(', ')}. The core works without.');
+  }
 }
+
+String _code(Project project, String folder) => [
+  for (final path in project.files(folder, ending: '.dart')) project.read(path),
+].join('\n');
 
 Map<String, String> _packages(Project project) => {
   for (final match in RegExp(

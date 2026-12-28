@@ -25,7 +25,7 @@ Wait two weeks after a big Flutter release, the packages need that time too.
 dart run tool/update_core.dart --from https://github.com/syedraihanali/flutter-template
 ```
 
-It replaces `lib/core/`, `modules/`, `tool/`, `docs/` and the test helpers, and adds new texts and packages. Your features, `lib/app/` and the settings of Android and iOS stay. Then `git diff` shows what changed.
+It replaces `lib/core/`, `modules/`, `tool/`, `docs/` and the test helpers, and adds the texts and packages that the new core needs. Your features, `lib/app/` and the settings of Android and iOS stay. Then `git diff` shows what changed.
 
 It stops when somebody changed `lib/core/` in the project. Move such a change into the template, then every project gets it.
 
