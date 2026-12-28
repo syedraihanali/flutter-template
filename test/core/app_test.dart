@@ -67,6 +67,30 @@ class _ShopFeature extends AppFeature {
   );
 }
 
+/// Two tabs with the same button, as in most apps.
+class _ButtonsFeature extends AppFeature {
+  const _ButtonsFeature();
+
+  @override
+  String get name => 'buttons';
+
+  @override
+  List<AppTab> get tabs => [
+    for (final path in ['/a', '/b'])
+      AppTab(
+        path: path,
+        label: (_) => 'Tab $path',
+        icon: Icons.add,
+        builder: (_, _) => Scaffold(
+          floatingActionButton: FloatingActionButton(onPressed: () {}),
+        ),
+      ),
+  ];
+
+  @override
+  List<RouteBase> get routes => [appRoute('/page', (_) => const Text('Page'))];
+}
+
 void main() {
   const features = [_ShopFeature()];
 
@@ -86,6 +110,17 @@ void main() {
     app.container.read(_count.notifier).set(120);
     await tester.pump();
     expect(find.text('99+'), findsWidgets);
+  });
+
+  testWidgets('two tabs may have a floating button', (tester) async {
+    tester.useScreen(phone);
+    final app = TestApp(features: const [_ButtonsFeature()]);
+    await app.open(tester, path: '/a');
+    for (final path in ['/b', '/page', '/a']) {
+      app.read(routerProvider).go(path);
+      await tester.wait();
+      expect(tester.takeException(), isNull, reason: path);
+    }
   });
 
   testWidgets('back goes to the first tab before it leaves the app', (

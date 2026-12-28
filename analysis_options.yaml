@@ -16,7 +16,8 @@ analyzer:
     - build/**
     - lib/gen/**
     - "**/*.drift.dart"
-    - test/app/migrations/generated/**
+    # Written by drift_dev make-migrations, see docs/database.md
+    - test/app/migrations/**
     # Compiled only when they are installed, see docs/modules.md
     - modules/**
     # `flutter pub get` adds these two by itself.

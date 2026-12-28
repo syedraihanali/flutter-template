@@ -17,6 +17,8 @@ dart run tool/build_release.dart --ios    # App Store, on a Mac
 
 The first time it creates your key with a random password: `android/upload-keystore.jks` and `android/key.properties`. **Make a backup of both** in a password manager. They are in `.gitignore`. Whoever has them can publish updates as you.
 
+The `.apk` is big, about 60 MB, because it holds the code for three kinds of phones. From Google Play a user gets only the part for their phone, about a third.
+
 Every upload needs a higher build number: the number after `+` in `pubspec.yaml`, or `--build 42`.
 
 Keep `build/symbols/` of every version. Without it the error reports of this version cannot be read. For Crashlytics: `firebase crashlytics:symbols:upload --app=<id> build/symbols`.

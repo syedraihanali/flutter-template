@@ -9,8 +9,15 @@ import '../ui/scale.dart';
 import '../widgets/connection_banner.dart';
 
 /// The main navigation. Every tab keeps its own pages and its scroll position.
-RouteBase appShellRoute(List<AppTab> tabs) => StatefulShellRoute.indexedStack(
+RouteBase appShellRoute(List<AppTab> tabs) => StatefulShellRoute(
   builder: (_, _, shell) => AppShell(tabs: tabs, shell: shell),
+  navigatorContainerBuilder: (_, shell, pages) => IndexedStack(
+    index: shell.currentIndex,
+    children: [
+      for (final (index, page) in pages.indexed)
+        _TabPages(isActive: index == shell.currentIndex, child: page),
+    ],
+  ),
   branches: [
     for (final tab in tabs)
       StatefulShellBranch(
@@ -20,6 +27,25 @@ RouteBase appShellRoute(List<AppTab> tabs) => StatefulShellRoute.indexedStack(
       ),
   ],
 );
+
+/// The pages of one tab. While another tab is visible they rest: no animation
+/// runs, and nothing flies from them to a new page. Without the last one, two
+/// tabs with a floating button would be an error.
+class _TabPages extends StatelessWidget {
+  const _TabPages({required this.isActive, required this.child});
+
+  final bool isActive;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Offstage(
+    offstage: !isActive,
+    child: TickerMode(
+      enabled: isActive,
+      child: HeroMode(enabled: isActive, child: child),
+    ),
+  );
+}
 
 /// Shows the tabs at the bottom on a phone and at the side on a wide screen.
 class AppShell extends StatelessWidget {
