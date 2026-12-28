@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<colors>
-    <!-- Brand: change these three for every new project -->
-    <color name="allPrimaryColor">#FF2563EB</color>
-    <color name="secondaryColor">#FFFFFFFF</color>
-    <color name="scaffoldColor">#FFFBFBFB</color>
+<!-- The colors of the project. They become AppColors in lib/gen/colors.gen.dart
+     with: dart run build_runner build
 
-    <!-- Neutrals and states -->
-    <color name="cFFFFFF">#FFFFFFFF</color>
-    <color name="cF5F5F5">#FFF5F5F5</color>
-    <color name="cE8E8E8">#FFE8E8E8</color>
-    <color name="c949494">#FF949494</color>
-    <color name="c606060">#FF606060</color>
-    <color name="c202020">#FF202020</color>
-    <color name="cF44336">#FFF44336</color>
+     "primary" is the brand color. Light and dark mode are made from it, see
+     lib/app/brand.dart and docs/theming.md. Screens use context.colors, not
+     AppColors, because AppColors is the same in dark mode. -->
+<colors>
+    <color name="primary">#FF2563EB</color>
 </colors>

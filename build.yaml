@@ -1,0 +1,31 @@
+# Code generation: dart run build_runner build
+targets:
+  $default:
+    builders:
+      # Drift in modular mode: every table and repository gets its own
+      # `.drift.dart` file. Core and features then need no import of the app's
+      # database, and a change only rebuilds the files it touches.
+      drift_dev:
+        enabled: false
+      drift_dev:analyzer:
+        enabled: true
+        generate_for: &database_files
+          - lib/app/database.dart
+          - lib/core/**
+          - lib/features/**
+        options: &drift_options
+          store_date_time_values_as_text: true
+          named_parameters: true
+          databases:
+            app: lib/app/database.dart
+          schema_dir: lib/app/schemas
+          test_dir: test/app/migrations
+          sql:
+            dialect: sqlite
+            options:
+              version: "3.45"
+              modules: [json1, fts5]
+      drift_dev:modular:
+        enabled: true
+        generate_for: *database_files
+        options: *drift_options

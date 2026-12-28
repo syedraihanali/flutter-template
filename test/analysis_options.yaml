@@ -1,0 +1,12 @@
+# Tests may be a little more relaxed: `{}` is a fine answer of a fake server.
+include: ../analysis_options.yaml
+
+analyzer:
+  language:
+    strict-inference: false
+
+linter:
+  rules:
+    avoid_dynamic_calls: false
+    close_sinks: false
+    prefer_const_constructors: false
