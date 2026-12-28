@@ -60,4 +60,25 @@ It was tidy: one way for every request, one error type, one renewal of the login
 
 ## How it was checked
 
-CHECKS_GO_HERE
+On December 28, 2026, on Linux:
+
+| Check | Result |
+|---|---|
+| `dart run tool/check.dart`: format, analyzer, architecture, texts, 163 tests | everything is fine |
+| Every page on a phone, a small dark phone, a tablet and with big text | nothing overflows |
+| Pictures of the main pages, light and dark | looked at, one by one |
+| Debug APK, and release APK with its own key | both build, the signature is right |
+| All fourteen modules in one project | analyzer and module tests pass |
+| Release APK with every module except `calls` | builds |
+| A new project with modules, and one with `--minimal` | created, all their checks pass |
+| Two features from `make_feature`, then a new column in a released table | the migration test passes |
+| `update_core` on an older project | works, and stops when the core was changed there |
+
+The checks found real mistakes, which are fixed and have a test: two tabs with a floating button broke the way to a new page, a plugin that never answers blocked the logout, and a late answer could overwrite a newer position on the map.
+
+### Not checked yet
+
+- **A real phone.** Everything ran in tests, not on a device. Look first at notifications, the splash screen and fingerprint login.
+- **iOS.** It needs a Mac. The settings are prepared, but it has never been built.
+- **`calls` on Android.** Its package loads a part from jitpack.io, which the network of the test computer does not allow. Its Dart code and tests are fine.
+- **Real services.** Firebase, Stripe, the stores, and the login with Google and Apple need your accounts. The server in the tests is a pretend one.

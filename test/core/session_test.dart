@@ -38,6 +38,17 @@ final class RecordingFeature extends AppFeature {
   }
 }
 
+/// Has a plugin that never answers.
+final class StuckFeature extends AppFeature {
+  const StuckFeature();
+
+  @override
+  String get name => 'stuck';
+
+  @override
+  Future<void> onLogout(Ref ref) => Completer<void>().future;
+}
+
 /// Refuses expired tokens and renews them with `refresh1`.
 FakeServer serverWithRefresh({FutureOr<Answer> Function()? onRefresh}) =>
     FakeServer((request) async {
@@ -229,6 +240,21 @@ void main() {
     expect(app.secrets.values, isEmpty);
     expect(await app.read(responseCacheProvider).read('news'), isNull);
     expect(log.where((line) => line == 'logout'), hasLength(2));
+  });
+
+  test('a feature that never answers does not stop the logout', () async {
+    final app = TestApp(features: const [StuckFeature()]);
+    await session(app).signIn(tokens);
+    // Every wait of the app is over at once.
+    await runZoned(
+      () => session(app).logout(),
+      zoneSpecification: ZoneSpecification(
+        createTimer: (self, parent, zone, _, callback) =>
+            parent.createTimer(zone, Duration.zero, callback),
+      ),
+    ).timeout(const Duration(seconds: 3));
+    expect(isLoggedIn(app), isFalse);
+    expect(app.secrets.values, isEmpty);
   });
 
   test('data from before the first login stays', () async {

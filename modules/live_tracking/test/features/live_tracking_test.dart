@@ -105,6 +105,10 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(latitude(), 52.1);
 
+    // The server still answers with the first position.
+    await app.container.read(provider.notifier).refresh();
+    expect(latitude(), 52.1);
+
     await app.container.read(positionSharingProvider.notifier).start('7');
     expect(socket.sent.last, contains('"moved"'));
     expect(app.container.read(positionSharingProvider), '7');
