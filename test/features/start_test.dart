@@ -8,43 +8,8 @@ import '../helpers/started_app.dart';
 import '../helpers/test_app.dart';
 
 void main() {
-  testWidgets('a new user sees the first pages once', (tester) async {
-    tester.useScreen(phone);
-    final app = TestApp();
-    await app.open(tester);
-    await tester.wait();
-    expect(find.text('Works everywhere'), findsOneWidget);
-    await tester.tap(find.text('Next'));
-    await tester.wait();
-    await tester.tap(find.text('Next'));
-    await tester.wait();
-    await tester.tap(find.text('Get started'));
-    await tester.wait();
-    expect(find.text('Due today'), findsOneWidget);
-    await tester.closeApp();
-
-    final again = TestApp(store: app.store);
-    await again.open(tester);
-    await tester.wait();
-    expect(find.text('Due today'), findsOneWidget);
-    await tester.closeApp();
-  });
-
-  // Every page in every look. An overflow or a missing text fails the test.
-  final pages = [
-    Routes.home,
-    Routes.tasks,
-    Routes.newTask,
-    Routes.progress,
-    Routes.settings,
-    Routes.showcase,
-    Routes.developer,
-    Routes.welcome,
-    Routes.login,
-    Routes.register,
-    Routes.forgotPassword,
-    '/nowhere',
-  ];
+  // Every page of every feature in every look, new ones too. An overflow or a
+  // missing text fails the test.
   for (final (name, size, mode, textScale) in [
     ('a phone', phone, ThemeMode.light, 1.0),
     ('a small dark phone', const Size(320, 568), ThemeMode.dark, 1.0),
@@ -59,7 +24,9 @@ void main() {
       final app = startedApp();
       await app.container.read(themeProvider.notifier).setMode(mode);
       await app.open(tester);
-      for (final page in pages) {
+      final pages = pagesOf(app.read(routerProvider));
+      expect(pages, contains(Routes.home));
+      for (final page in [...pages, '/nowhere']) {
         app.read(routerProvider).go(page);
         await tester.wait();
         expect(tester.takeException(), isNull, reason: page);

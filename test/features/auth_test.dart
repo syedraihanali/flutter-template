@@ -101,7 +101,7 @@ void main() {
         .signIn(const AuthTokens(accessToken: 'a'));
     final router = app.read(routerProvider);
     for (final (from, page) in [
-      ('/tasks', '/tasks'),
+      (Routes.settings, Routes.settings),
       ('https://evil.example', Routes.home),
       ('//evil.example', Routes.home),
     ]) {

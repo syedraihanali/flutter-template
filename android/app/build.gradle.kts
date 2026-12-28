@@ -44,7 +44,7 @@ android {
             create("release") {
                 keyAlias = signing.getProperty("keyAlias")
                 keyPassword = signing.getProperty("keyPassword")
-                storeFile = file(signing.getProperty("storeFile"))
+                storeFile = rootProject.file(signing.getProperty("storeFile"))
                 storePassword = signing.getProperty("storePassword")
             }
         }

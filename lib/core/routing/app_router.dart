@@ -79,6 +79,28 @@ void openLink(Ref ref, String? link) {
       .go(uri.hasQuery ? '${uri.path}?${uri.query}' : uri.path);
 }
 
+/// The addresses of all pages that need no value, such as an id. For tests and
+/// the showcase.
+List<String> pagesOf(GoRouter router) {
+  final pages = <String>[];
+  void collect(List<RouteBase> routes, String parent) {
+    for (final route in routes) {
+      var path = parent;
+      if (route is GoRoute) {
+        path = route.path.startsWith('/')
+            ? route.path
+            : '$parent/${route.path}';
+        final isPage = route.builder != null || route.pageBuilder != null;
+        if (isPage && !path.contains(':')) pages.add(path);
+      }
+      collect(route.routes, path);
+    }
+  }
+
+  collect(router.configuration.routes, '');
+  return pages;
+}
+
 class _Changes extends ChangeNotifier {
   void notify() => notifyListeners();
 }

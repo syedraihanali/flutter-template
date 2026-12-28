@@ -1,0 +1,6 @@
+{
+  "ENV": "dev",
+  "API_URL": "",
+  "SOCKET_URL": "",
+  "FLAGS": ""
+}

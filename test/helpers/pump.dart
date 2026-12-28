@@ -57,6 +57,14 @@ extension AppTester on WidgetTester {
     await pump(const Duration(seconds: 30));
   }
 
+  /// Waits until something appears, at most 10 seconds.
+  Future<void> waitFor(Finder finder) async {
+    for (var i = 0; i < 40 && finder.evaluate().isEmpty; i++) {
+      await pump(const Duration(milliseconds: 250));
+    }
+    expect(finder, findsOneWidget);
+  }
+
   /// Lets animations and loading finish, also when something moves forever.
   Future<void> wait([Duration time = const Duration(seconds: 1)]) async {
     // Twice, because one thing often starts the next: a request ends, then the

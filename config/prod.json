@@ -1,0 +1,6 @@
+{
+  "ENV": "prod",
+  "API_URL": "",
+  "SOCKET_URL": "",
+  "FLAGS": ""
+}

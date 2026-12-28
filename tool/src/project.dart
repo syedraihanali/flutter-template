@@ -149,7 +149,7 @@ final class Project {
 
   // Texts
 
-  Json get texts => jsonDecode(read(textsFile)) as Json;
+  Json readJson(String path) => jsonDecode(read(path)) as Json;
 
   void writeTexts(String path, Json texts) =>
       write(path, '${const JsonEncoder.withIndent('  ').convert(texts)}\n');
@@ -157,7 +157,7 @@ final class Project {
   /// Adds the texts that are not there yet, in English. The other languages
   /// show the English text until somebody translates it.
   void addTexts(Json added) {
-    final texts = this.texts;
+    final texts = readJson(textsFile);
     var hasNew = false;
     for (final MapEntry(:key, :value) in added.entries) {
       if (texts.containsKey(key)) continue;
@@ -284,6 +284,26 @@ final class Name {
   String get title => '${_big(words.first)} ${words.skip(1).join(' ')}'.trim();
 
   static String _big(String word) => word[0].toUpperCase() + word.substring(1);
+}
+
+/// Brings the imports into the order that the analyzer wants. A new name of the
+/// package changes it.
+String sortImports(String text) {
+  final lines = text.split('\n');
+  var start = 0;
+  while (start < lines.length) {
+    var end = start;
+    while (end < lines.length &&
+        lines[end].startsWith("import '") &&
+        lines[end].endsWith(';')) {
+      end++;
+    }
+    if (end > start + 1) {
+      lines.setRange(start, end, lines.sublist(start, end)..sort());
+    }
+    start = end + 1;
+  }
+  return lines.join('\n');
 }
 
 /// Replaces the one place that fits to [pattern], or stops. So a tool never

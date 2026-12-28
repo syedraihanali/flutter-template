@@ -1,4 +1,3 @@
-import '../../../app/routes.dart';
 import '../../../core/ui.dart';
 
 /// The texts are not translated, because no user sees this page.
@@ -283,16 +282,12 @@ class _ShowcaseScreenState extends ConsumerState<ShowcaseScreen> {
   Widget _buildLoading() =>
       SizedBox(height: 220.h, child: const SkeletonList(count: 3));
 
+  /// Every page of the app, also those that are hard to reach.
   Widget _buildPages(BuildContext context) => Wrap(
     spacing: 8.w,
     children: [
-      for (final (label, path) in const [
-        ('Welcome', Routes.welcome),
-        ('Login', Routes.login),
-        ('Sign up', Routes.register),
-        ('Not found', '/no-such-page'),
-      ])
-        ActionChip(label: Text(label), onPressed: () => context.push(path)),
+      for (final path in [...pagesOf(GoRouter.of(context)), '/no-such-page'])
+        ActionChip(label: Text(path), onPressed: () => context.push(path)),
     ],
   );
 }

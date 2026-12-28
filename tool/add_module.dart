@@ -139,9 +139,14 @@ final class Module {
         // The tests of a module are written for the template.
         _project.write(
           path,
-          _project
-              .read('$_folder/$path')
-              .replaceAll('package:$templatePackage/', _project.packagePrefix),
+          sortImports(
+            _project
+                .read('$_folder/$path')
+                .replaceAll(
+                  'package:$templatePackage/',
+                  _project.packagePrefix,
+                ),
+          ),
         );
         continue;
       }

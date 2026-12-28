@@ -24,7 +24,7 @@ export 'network/connectivity.dart';
 export 'network/json.dart';
 export 'notifications/notifications.dart' hide DeviceNotifications;
 export 'realtime/live_controller.dart';
-export 'routing/app_router.dart' show openLink, routerProvider;
+export 'routing/app_router.dart' show openLink, pagesOf, routerProvider;
 export 'services/app_lifecycle.dart';
 export 'services/links.dart';
 export 'services/today.dart';

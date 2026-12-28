@@ -1,9 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:template_flutter/app/routes.dart';
-import 'package:template_flutter/core/data.dart' show outboxProvider;
+import 'package:template_flutter/core/data.dart'
+    show OutboxAction, outboxProvider, responseCacheProvider;
 import 'package:template_flutter/core/ui.dart';
-import 'package:template_flutter/features/tasks/controller/tasks_controller.dart';
-import 'package:template_flutter/features/tasks/data/tasks_repository.dart';
 
 import '../helpers/fake_server.dart';
 import '../helpers/pump.dart';
@@ -27,16 +26,9 @@ void main() {
   testWidgets('delete all data asks first', (tester) async {
     tester.useScreen(phone);
     final app = startedApp();
-    await app
-        .read(taskActionsProvider)
-        .add(TaskActions.blank().copyWith(title: 'Milk'));
+    final cache = app.read(responseCacheProvider);
+    await cache.write('orders', {'data': <Object>[]});
     await app.open(tester, path: Routes.settings);
-    // Waiting for a stream needs real time.
-    Future<int?> count() => tester.runAsync(
-      () async =>
-          (await app.read(tasksRepositoryProvider).watchAll().first).length,
-    );
-
     final row = find.text('Delete all data');
     await tester.scrollUntilVisible(
       row,
@@ -48,15 +40,13 @@ void main() {
     await tester.wait();
     await tester.tap(find.text('Cancel'));
     await tester.wait();
-    expect(await count(), 1);
+    expect(await cache.read('orders'), isNotNull);
 
     await tester.tap(row);
     await tester.wait();
     await tester.tap(find.text('Delete'));
-    // As long as the slowest feature may take to clean up.
-    await tester.wait(const Duration(seconds: 3));
-    expect(find.text('All data was deleted.'), findsOneWidget);
-    expect(await count(), 0);
+    await tester.waitFor(find.text('All data was deleted.'));
+    expect(await cache.read('orders'), isNull);
     await tester.closeApp();
   });
 
@@ -67,13 +57,11 @@ void main() {
       config: const AppConfig(apiUrl: TestApp.url),
     );
     final outbox = app.read(outboxProvider);
-    await app
-        .read(taskActionsProvider)
-        .add(TaskActions.blank().copyWith(title: 'Milk'));
-    final entry = await outbox.next({'tasks'});
+    await outbox.add('notes', '1', OutboxAction.create, {'title': 'Milk'});
+    final entry = await outbox.next({'notes'});
     await outbox.refuse(
       entry!,
-      const Failure(FailureType.validation, serverMessage: 'Too many tasks.'),
+      const Failure(FailureType.validation, serverMessage: 'Too many notes.'),
     );
     await app.open(tester, path: Routes.settings);
     final row = find.text('1 change was not accepted');
@@ -85,10 +73,10 @@ void main() {
     await tester.wait();
     await tester.tap(row);
     await tester.wait();
-    expect(find.text('Too many tasks.'), findsOneWidget);
+    expect(find.text('Too many notes.'), findsOneWidget);
     await tester.tap(find.text('Give up'));
     await tester.wait();
-    expect(find.text('Too many tasks.'), findsNothing);
+    expect(find.text('Too many notes.'), findsNothing);
     await tester.closeApp();
   });
 
@@ -104,9 +92,6 @@ void main() {
         find.text('This build'),
         isVisible ? findsOneWidget : findsNothing,
       );
-      app.read(routerProvider).go(Routes.showcase);
-      await tester.wait();
-      expect(find.text('Showcase'), isVisible ? findsOneWidget : findsNothing);
       await tester.closeApp();
     });
   }

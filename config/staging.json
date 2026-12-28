@@ -1,0 +1,6 @@
+{
+  "ENV": "staging",
+  "API_URL": "",
+  "SOCKET_URL": "",
+  "FLAGS": ""
+}
