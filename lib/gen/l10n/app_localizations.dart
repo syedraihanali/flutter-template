@@ -510,6 +510,804 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a valid number.'**
   String get validateNumber;
+
+  /// No description provided for @homeTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get homeTab;
+
+  /// No description provided for @homeMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get homeMorning;
+
+  /// No description provided for @homeAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get homeAfternoon;
+
+  /// No description provided for @homeEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get homeEvening;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @homeEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'The features of the app put their cards on this page.'**
+  String get homeEmptyText;
+
+  /// No description provided for @onboardingOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Works everywhere'**
+  String get onboardingOfflineTitle;
+
+  /// No description provided for @onboardingOfflineText.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is saved on your phone first. No internet? No problem.'**
+  String get onboardingOfflineText;
+
+  /// No description provided for @onboardingRemindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never forget'**
+  String get onboardingRemindTitle;
+
+  /// No description provided for @onboardingRemindText.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a reminder at the right time, also when the app is closed.'**
+  String get onboardingRemindText;
+
+  /// No description provided for @onboardingProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See your progress'**
+  String get onboardingProgressTitle;
+
+  /// No description provided for @onboardingProgressText.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect points, keep your streak and reach the next level.'**
+  String get onboardingProgressText;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get authLoginTitle;
+
+  /// No description provided for @authLoginText.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to see your data on every device.'**
+  String get authLoginText;
+
+  /// No description provided for @authLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLogin;
+
+  /// No description provided for @authRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get authRegisterTitle;
+
+  /// No description provided for @authRegisterText.
+  ///
+  /// In en, this message translates to:
+  /// **'It only takes a moment.'**
+  String get authRegisterText;
+
+  /// No description provided for @authRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authRegister;
+
+  /// No description provided for @authName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get authName;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authForgot.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot your password?'**
+  String get authForgot;
+
+  /// No description provided for @authForgotTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get authForgotTitle;
+
+  /// No description provided for @authForgotText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address and we send you a link.'**
+  String get authForgotText;
+
+  /// No description provided for @authSendLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the link'**
+  String get authSendLink;
+
+  /// No description provided for @authLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If there is an account for {email}, a link is on its way.'**
+  String authLinkSent(String email);
+
+  /// No description provided for @authNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account yet?'**
+  String get authNoAccount;
+
+  /// No description provided for @authHasAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get authHasAccount;
+
+  /// No description provided for @authExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your login has expired. Everything is still on this device. Log in again to continue.'**
+  String get authExpired;
+
+  /// No description provided for @authAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get authAccount;
+
+  /// No description provided for @authLoginRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLoginRow;
+
+  /// No description provided for @authLoginRowText.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your data safe and use it on other devices.'**
+  String get authLoginRowText;
+
+  /// No description provided for @authLogout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get authLogout;
+
+  /// No description provided for @authLogoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get authLogoutTitle;
+
+  /// No description provided for @authLogoutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is removed from this device. It stays on the server.'**
+  String get authLogoutText;
+
+  /// No description provided for @authLogoutUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is not on the server yet and will be lost.} other{{count} changes are not on the server yet and will be lost.}}'**
+  String authLogoutUnsent(int count);
+
+  /// No description provided for @authDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get authDelete;
+
+  /// No description provided for @authDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get authDeleteTitle;
+
+  /// No description provided for @authDeleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all your data are deleted for good, here and on the server.'**
+  String get authDeleteText;
+
+  /// No description provided for @tasksTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksTab;
+
+  /// No description provided for @tasksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get tasksToday;
+
+  /// No description provided for @tasksTodayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is due today.'**
+  String get tasksTodayDone;
+
+  /// No description provided for @tasksOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get tasksOverdue;
+
+  /// No description provided for @tasksUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get tasksUpcoming;
+
+  /// No description provided for @tasksSomeday.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get tasksSomeday;
+
+  /// No description provided for @tasksOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tasksOpen;
+
+  /// No description provided for @tasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tasksDone;
+
+  /// No description provided for @tasksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get tasksEmptyTitle;
+
+  /// No description provided for @tasksEmptyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down the first thing you want to get done.'**
+  String get tasksEmptyText;
+
+  /// No description provided for @tasksEmptyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished tasks appear here.'**
+  String get tasksEmptyDone;
+
+  /// No description provided for @tasksNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No task contains this text.'**
+  String get tasksNotFound;
+
+  /// No description provided for @tasksGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was deleted.'**
+  String get tasksGone;
+
+  /// No description provided for @tasksNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New task'**
+  String get tasksNew;
+
+  /// No description provided for @tasksEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get tasksEdit;
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to do?'**
+  String get tasksTitle;
+
+  /// No description provided for @tasksNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get tasksNote;
+
+  /// No description provided for @tasksDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get tasksDue;
+
+  /// No description provided for @tasksNoDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get tasksNoDate;
+
+  /// No description provided for @tasksRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get tasksRemind;
+
+  /// No description provided for @tasksRemindOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are switched off for this app.'**
+  String get tasksRemindOff;
+
+  /// No description provided for @tasksOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get tasksOpenSettings;
+
+  /// No description provided for @tasksRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get tasksRepeat;
+
+  /// No description provided for @tasksRepeatNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never'**
+  String get tasksRepeatNever;
+
+  /// No description provided for @tasksRepeatDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get tasksRepeatDaily;
+
+  /// No description provided for @tasksRepeatWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every week'**
+  String get tasksRepeatWeekly;
+
+  /// No description provided for @tasksRepeatMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every month'**
+  String get tasksRepeatMonthly;
+
+  /// No description provided for @tasksRepeatYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every year'**
+  String get tasksRepeatYearly;
+
+  /// No description provided for @tasksPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get tasksPriority;
+
+  /// No description provided for @tasksPriorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get tasksPriorityLow;
+
+  /// No description provided for @tasksPriorityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get tasksPriorityNormal;
+
+  /// No description provided for @tasksPriorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get tasksPriorityHigh;
+
+  /// No description provided for @tasksDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get tasksDeleted;
+
+  /// No description provided for @tasksNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the server yet'**
+  String get tasksNotSent;
+
+  /// No description provided for @tasksChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task reminders'**
+  String get tasksChannel;
+
+  /// No description provided for @gamificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress'**
+  String get gamificationTitle;
+
+  /// No description provided for @gamificationLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String gamificationLevel(int level);
+
+  /// No description provided for @gamificationPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, =1{1 point} other{{points} points}}'**
+  String gamificationPoints(int points);
+
+  /// No description provided for @gamificationToNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, =1{1 point to the next level} other{{points} points to the next level}}'**
+  String gamificationToNext(int points);
+
+  /// No description provided for @gamificationStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{No streak yet} =1{1 day in a row} other{{days} days in a row}}'**
+  String gamificationStreak(int days);
+
+  /// No description provided for @gamificationBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {days}'**
+  String gamificationBest(int days);
+
+  /// No description provided for @gamificationWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get gamificationWeek;
+
+  /// No description provided for @gamificationGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal'**
+  String get gamificationGoal;
+
+  /// No description provided for @gamificationGoalProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} of {goal} points today'**
+  String gamificationGoalProgress(int points, int goal);
+
+  /// No description provided for @gamificationAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get gamificationAchievements;
+
+  /// No description provided for @gamificationLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached a new level!'**
+  String get gamificationLevelUp;
+
+  /// No description provided for @gamificationGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily goal reached!'**
+  String get gamificationGoalReached;
+
+  /// No description provided for @gamificationGoalReachedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back tomorrow to keep your streak.'**
+  String get gamificationGoalReachedText;
+
+  /// No description provided for @gamificationNewAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'New achievement'**
+  String get gamificationNewAchievement;
+
+  /// No description provided for @gamificationFirstTask.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get gamificationFirstTask;
+
+  /// No description provided for @gamificationFirstTaskText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your first task.'**
+  String get gamificationFirstTaskText;
+
+  /// No description provided for @gamificationTenTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting things done'**
+  String get gamificationTenTasks;
+
+  /// No description provided for @gamificationTenTasksText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 10 tasks.'**
+  String get gamificationTenTasksText;
+
+  /// No description provided for @gamificationHundredTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unstoppable'**
+  String get gamificationHundredTasks;
+
+  /// No description provided for @gamificationHundredTasksText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 100 tasks.'**
+  String get gamificationHundredTasksText;
+
+  /// No description provided for @gamificationStreakThree.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmed up'**
+  String get gamificationStreakThree;
+
+  /// No description provided for @gamificationStreakThreeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active 3 days in a row.'**
+  String get gamificationStreakThreeText;
+
+  /// No description provided for @gamificationStreakWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'On fire'**
+  String get gamificationStreakWeek;
+
+  /// No description provided for @gamificationStreakWeekText.
+  ///
+  /// In en, this message translates to:
+  /// **'Be active 7 days in a row.'**
+  String get gamificationStreakWeekText;
+
+  /// No description provided for @gamificationLevelFive.
+  ///
+  /// In en, this message translates to:
+  /// **'High five'**
+  String get gamificationLevelFive;
+
+  /// No description provided for @gamificationLevelFiveText.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach level 5.'**
+  String get gamificationLevelFiveText;
+
+  /// No description provided for @settingsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTab;
+
+  /// No description provided for @settingsLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get settingsLook;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the phone'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get settingsColor;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the phone'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settingsOn;
+
+  /// No description provided for @settingsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settingsOff;
+
+  /// No description provided for @settingsData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settingsData;
+
+  /// No description provided for @settingsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronisation'**
+  String get settingsSync;
+
+  /// No description provided for @settingsSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get settingsSyncing;
+
+  /// No description provided for @settingsSyncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is up to date.'**
+  String get settingsSyncDone;
+
+  /// No description provided for @settingsSyncLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced: {time}'**
+  String settingsSyncLast(String time);
+
+  /// No description provided for @settingsSyncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is waiting.} other{{count} changes are waiting.}}'**
+  String settingsSyncWaiting(int count);
+
+  /// No description provided for @settingsSyncNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet.'**
+  String get settingsSyncNever;
+
+  /// No description provided for @settingsRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change was not accepted} other{{count} changes were not accepted}}'**
+  String settingsRefused(int count);
+
+  /// No description provided for @settingsRefusedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to see why.'**
+  String get settingsRefusedText;
+
+  /// No description provided for @settingsRefusedDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Give up'**
+  String get settingsRefusedDrop;
+
+  /// No description provided for @settingsDeleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data'**
+  String get settingsDeleteData;
+
+  /// No description provided for @settingsDeleteDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get settingsDeleteDataTitle;
+
+  /// No description provided for @settingsDeleteDataText.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you saved in this app is deleted from this device for good.'**
+  String get settingsDeleteDataText;
+
+  /// No description provided for @settingsDeleteDataDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All data was deleted.'**
+  String get settingsDeleteDataDone;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get help'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsLicenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get settingsLicenses;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersion;
 }
 
 class _AppLocalizationsDelegate

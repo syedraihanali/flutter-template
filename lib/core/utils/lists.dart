@@ -2,7 +2,9 @@ import 'dart:math';
 
 export 'package:collection/collection.dart'
     show
+        IterableDoubleExtension,
         IterableExtension,
+        IterableIntegerExtension,
         IterableIterableExtension,
         IterableNullableExtension,
         ListEquality,

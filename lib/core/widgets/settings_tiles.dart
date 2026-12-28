@@ -97,7 +97,18 @@ class SettingsTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (value != null)
-            Text(value!, style: AppText.body.colored(colors.textMuted)),
+            ConstrainedBox(
+              // A long value must leave room for the title.
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * 0.4,
+              ),
+              child: Text(
+                value!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.body.colored(colors.textMuted),
+              ),
+            ),
           if (onTap != null && !isDangerous)
             Icon(Icons.chevron_right_rounded, color: colors.textFaint),
         ],

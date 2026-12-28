@@ -1,3 +1,0 @@
-# A test that waits for something that never happens fails after this time
-# instead of blocking everything.
-timeout: 30s

@@ -252,4 +252,474 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validateNumber => 'Please enter a valid number.';
+
+  @override
+  String get homeTab => 'Home';
+
+  @override
+  String get homeMorning => 'Good morning';
+
+  @override
+  String get homeAfternoon => 'Good afternoon';
+
+  @override
+  String get homeEvening => 'Good evening';
+
+  @override
+  String get homeEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get homeEmptyText =>
+      'The features of the app put their cards on this page.';
+
+  @override
+  String get onboardingOfflineTitle => 'Works everywhere';
+
+  @override
+  String get onboardingOfflineText =>
+      'Everything is saved on your phone first. No internet? No problem.';
+
+  @override
+  String get onboardingRemindTitle => 'Never forget';
+
+  @override
+  String get onboardingRemindText =>
+      'Get a reminder at the right time, also when the app is closed.';
+
+  @override
+  String get onboardingProgressTitle => 'See your progress';
+
+  @override
+  String get onboardingProgressText =>
+      'Collect points, keep your streak and reach the next level.';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get authLoginTitle => 'Welcome back';
+
+  @override
+  String get authLoginText => 'Log in to see your data on every device.';
+
+  @override
+  String get authLogin => 'Log in';
+
+  @override
+  String get authRegisterTitle => 'Create your account';
+
+  @override
+  String get authRegisterText => 'It only takes a moment.';
+
+  @override
+  String get authRegister => 'Sign up';
+
+  @override
+  String get authName => 'Name';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authForgot => 'Forgot your password?';
+
+  @override
+  String get authForgotTitle => 'New password';
+
+  @override
+  String get authForgotText =>
+      'Enter your email address and we send you a link.';
+
+  @override
+  String get authSendLink => 'Send the link';
+
+  @override
+  String authLinkSent(String email) {
+    return 'If there is an account for $email, a link is on its way.';
+  }
+
+  @override
+  String get authNoAccount => 'No account yet?';
+
+  @override
+  String get authHasAccount => 'Already have an account?';
+
+  @override
+  String get authExpired =>
+      'Your login has expired. Everything is still on this device. Log in again to continue.';
+
+  @override
+  String get authAccount => 'Account';
+
+  @override
+  String get authLoginRow => 'Log in';
+
+  @override
+  String get authLoginRowText =>
+      'Keep your data safe and use it on other devices.';
+
+  @override
+  String get authLogout => 'Log out';
+
+  @override
+  String get authLogoutTitle => 'Log out?';
+
+  @override
+  String get authLogoutText =>
+      'Your data is removed from this device. It stays on the server.';
+
+  @override
+  String authLogoutUnsent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes are not on the server yet and will be lost.',
+      one: '1 change is not on the server yet and will be lost.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get authDelete => 'Delete account';
+
+  @override
+  String get authDeleteTitle => 'Delete your account?';
+
+  @override
+  String get authDeleteText =>
+      'Your account and all your data are deleted for good, here and on the server.';
+
+  @override
+  String get tasksTab => 'Tasks';
+
+  @override
+  String get tasksToday => 'Due today';
+
+  @override
+  String get tasksTodayDone => 'Nothing is due today.';
+
+  @override
+  String get tasksOverdue => 'Overdue';
+
+  @override
+  String get tasksUpcoming => 'Upcoming';
+
+  @override
+  String get tasksSomeday => 'No date';
+
+  @override
+  String get tasksOpen => 'Open';
+
+  @override
+  String get tasksDone => 'Done';
+
+  @override
+  String get tasksEmptyTitle => 'No tasks yet';
+
+  @override
+  String get tasksEmptyText =>
+      'Write down the first thing you want to get done.';
+
+  @override
+  String get tasksEmptyDone => 'Finished tasks appear here.';
+
+  @override
+  String get tasksNotFound => 'No task contains this text.';
+
+  @override
+  String get tasksGone => 'This task was deleted.';
+
+  @override
+  String get tasksNew => 'New task';
+
+  @override
+  String get tasksEdit => 'Edit task';
+
+  @override
+  String get tasksTitle => 'What do you want to do?';
+
+  @override
+  String get tasksNote => 'Note';
+
+  @override
+  String get tasksDue => 'Due';
+
+  @override
+  String get tasksNoDate => 'No date';
+
+  @override
+  String get tasksRemind => 'Remind me';
+
+  @override
+  String get tasksRemindOff => 'Notifications are switched off for this app.';
+
+  @override
+  String get tasksOpenSettings => 'Settings';
+
+  @override
+  String get tasksRepeat => 'Repeat';
+
+  @override
+  String get tasksRepeatNever => 'Never';
+
+  @override
+  String get tasksRepeatDaily => 'Every day';
+
+  @override
+  String get tasksRepeatWeekly => 'Every week';
+
+  @override
+  String get tasksRepeatMonthly => 'Every month';
+
+  @override
+  String get tasksRepeatYearly => 'Every year';
+
+  @override
+  String get tasksPriority => 'Priority';
+
+  @override
+  String get tasksPriorityLow => 'Low';
+
+  @override
+  String get tasksPriorityNormal => 'Normal';
+
+  @override
+  String get tasksPriorityHigh => 'High';
+
+  @override
+  String get tasksDeleted => 'Task deleted';
+
+  @override
+  String get tasksNotSent => 'Not on the server yet';
+
+  @override
+  String get tasksChannel => 'Task reminders';
+
+  @override
+  String get gamificationTitle => 'Your progress';
+
+  @override
+  String gamificationLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String gamificationPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gamificationToNext(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points to the next level',
+      one: '1 point to the next level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gamificationStreak(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days in a row',
+      one: '1 day in a row',
+      zero: 'No streak yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String gamificationBest(int days) {
+    return 'Best: $days';
+  }
+
+  @override
+  String get gamificationWeek => 'This week';
+
+  @override
+  String get gamificationGoal => 'Daily goal';
+
+  @override
+  String gamificationGoalProgress(int points, int goal) {
+    return '$points of $goal points today';
+  }
+
+  @override
+  String get gamificationAchievements => 'Achievements';
+
+  @override
+  String get gamificationLevelUp => 'You reached a new level!';
+
+  @override
+  String get gamificationGoalReached => 'Daily goal reached!';
+
+  @override
+  String get gamificationGoalReachedText =>
+      'Come back tomorrow to keep your streak.';
+
+  @override
+  String get gamificationNewAchievement => 'New achievement';
+
+  @override
+  String get gamificationFirstTask => 'First step';
+
+  @override
+  String get gamificationFirstTaskText => 'Finish your first task.';
+
+  @override
+  String get gamificationTenTasks => 'Getting things done';
+
+  @override
+  String get gamificationTenTasksText => 'Finish 10 tasks.';
+
+  @override
+  String get gamificationHundredTasks => 'Unstoppable';
+
+  @override
+  String get gamificationHundredTasksText => 'Finish 100 tasks.';
+
+  @override
+  String get gamificationStreakThree => 'Warmed up';
+
+  @override
+  String get gamificationStreakThreeText => 'Be active 3 days in a row.';
+
+  @override
+  String get gamificationStreakWeek => 'On fire';
+
+  @override
+  String get gamificationStreakWeekText => 'Be active 7 days in a row.';
+
+  @override
+  String get gamificationLevelFive => 'High five';
+
+  @override
+  String get gamificationLevelFiveText => 'Reach level 5.';
+
+  @override
+  String get settingsTab => 'Settings';
+
+  @override
+  String get settingsLook => 'Look';
+
+  @override
+  String get settingsTheme => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'Same as the phone';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsColor => 'Color';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Same as the phone';
+
+  @override
+  String get settingsNotifications => 'Notifications';
+
+  @override
+  String get settingsOn => 'On';
+
+  @override
+  String get settingsOff => 'Off';
+
+  @override
+  String get settingsData => 'Data';
+
+  @override
+  String get settingsSync => 'Synchronisation';
+
+  @override
+  String get settingsSyncing => 'Syncing…';
+
+  @override
+  String get settingsSyncDone => 'Everything is up to date.';
+
+  @override
+  String settingsSyncLast(String time) {
+    return 'Last synced: $time';
+  }
+
+  @override
+  String settingsSyncWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes are waiting.',
+      one: '1 change is waiting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSyncNever => 'Not synced yet.';
+
+  @override
+  String settingsRefused(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes were not accepted',
+      one: '1 change was not accepted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsRefusedText => 'Tap to see why.';
+
+  @override
+  String get settingsRefusedDrop => 'Give up';
+
+  @override
+  String get settingsDeleteData => 'Delete all data';
+
+  @override
+  String get settingsDeleteDataTitle => 'Delete all data?';
+
+  @override
+  String get settingsDeleteDataText =>
+      'Everything you saved in this app is deleted from this device for good.';
+
+  @override
+  String get settingsDeleteDataDone => 'All data was deleted.';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsHelp => 'Get help';
+
+  @override
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsTerms => 'Terms of use';
+
+  @override
+  String get settingsLicenses => 'Open-source licenses';
+
+  @override
+  String get settingsVersion => 'Version';
 }

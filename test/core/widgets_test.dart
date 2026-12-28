@@ -51,8 +51,7 @@ void main() {
         find.text('Please check your internet connection.'),
         findsOneWidget,
       );
-      await tester.wait(const Duration(seconds: 10)); // starts to close
-      await tester.wait();
+      await tester.wait(const Duration(seconds: 10));
       expect(find.text('Please check your internet connection.'), findsNothing);
     });
 

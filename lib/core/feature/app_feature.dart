@@ -42,7 +42,7 @@ abstract class AppFeature {
   /// Cards for the start page, such as what is due today.
   List<Widget> get homeCards => const [];
 
-  /// Rows for the settings page.
+  /// Parts of the settings page, usually one `SettingsGroup`.
   List<Widget> get settings => const [];
 
   /// Puts something above or below every page, such as a call banner.

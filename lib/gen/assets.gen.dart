@@ -11,17 +11,6 @@
 
 import 'package:flutter/widgets.dart';
 
-class $AssetsIconsGen {
-  const $AssetsIconsGen();
-
-  /// File path: assets/icons/notification_icon.png
-  AssetGenImage get notificationIcon =>
-      const AssetGenImage('assets/icons/notification_icon.png');
-
-  /// List of all assets
-  List<AssetGenImage> get values => [notificationIcon];
-}
-
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -33,23 +22,8 @@ class $AssetsImagesGen {
   List<AssetGenImage> get values => [placeholderImage];
 }
 
-class $AssetsLottieGen {
-  const $AssetsLottieGen();
-
-  /// File path: assets/lottie/not_found.json
-  String get notFound => 'assets/lottie/not_found.json';
-
-  /// File path: assets/lottie/waiting.json
-  String get waiting => 'assets/lottie/waiting.json';
-
-  /// List of all assets
-  List<String> get values => [notFound, waiting];
-}
-
 abstract final class Assets {
-  static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
-  static const $AssetsLottieGen lottie = $AssetsLottieGen();
 }
 
 class AssetGenImage {

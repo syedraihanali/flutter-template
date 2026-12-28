@@ -50,10 +50,21 @@ extension AppTester on WidgetTester {
     return testApp;
   }
 
+  /// Removes the app and lets messages and other timers run out. Flutter does
+  /// not want a timer to be left at the end of a test.
+  Future<void> closeApp() async {
+    await pumpWidget(const SizedBox());
+    await pump(const Duration(seconds: 30));
+  }
+
   /// Lets animations and loading finish, also when something moves forever.
   Future<void> wait([Duration time = const Duration(seconds: 1)]) async {
-    await pump();
-    await pump(time);
+    // Twice, because one thing often starts the next: a request ends, then the
+    // page changes.
+    for (var i = 0; i < 2; i++) {
+      await pump();
+      await pump(time);
+    }
     await pump();
   }
 }

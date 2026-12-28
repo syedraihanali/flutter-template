@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
-
 import '../../app/routes.dart';
-import '../../core/feature/app_feature.dart';
+import '../../core/ui.dart';
+import 'presentation/home_screen.dart';
 
+/// The start page. It shows the `homeCards` of all features.
 final class HomeFeature extends AppFeature {
   const HomeFeature();
 
@@ -13,9 +13,10 @@ final class HomeFeature extends AppFeature {
   List<AppTab> get tabs => [
     AppTab(
       path: Routes.home,
-      label: (l10n) => l10n.today,
+      label: (l10n) => l10n.homeTab,
       icon: Icons.home_outlined,
-      builder: (_, _) => const Placeholder(),
+      selectedIcon: Icons.home_rounded,
+      builder: (_, _) => const HomeScreen(),
     ),
   ];
 }
